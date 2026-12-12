@@ -1,6 +1,7 @@
 import QtQuick
 import qs
 import qs.components.shared
+import qs.data
 
 // What is on one day: holidays, season and moon lines, events and reminders.
 // Reminders get length buttons (down to the minute), a bell and a delete button.

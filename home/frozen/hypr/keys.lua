@@ -41,16 +41,14 @@ hl.bind(mod .. " + SHIFT + R", hl.dsp.exec_cmd("qs ipc call studio record toggle
 ----------------------------------------------------------------------
 -- Function keys: shell windows and mic mute
 ----------------------------------------------------------------------
--- The external keyboard's F3-F6 and the laptop's Fn+F-keys send plain F-keys, so these also replace
--- those keys in apps (F5 no longer reloads a page; Ctrl+R still does). Delete a line to give the key back.
+-- Plain F1-F12 are left alone so apps get them on both keyboards (the laptop needs Fn for them, the
+-- external keyboard does not). Brightness is on the XF86 keys above. Change the modifier here if you like.
 local function popup(name) return hl.dsp.exec_cmd("qs ipc call bar toggle " .. name) end
 
-hl.bind("F1", hl.dsp.exec_cmd("qs ipc call display down"), { repeating = true })  -- external F1: brightness down
-hl.bind("F2", hl.dsp.exec_cmd("qs ipc call display up"),   { repeating = true })  -- external F2: brightness up
-hl.bind("F3", popup("status"))     -- external F3: the system window
-hl.bind("F4", popup("ai"))         -- the AI window
-hl.bind("F5", hl.dsp.exec_cmd(tools.wpctl .. " set-mute @DEFAULT_AUDIO_SOURCE@ toggle"))  -- mic mute
-hl.bind("F6", popup("overview"))   -- the overview
+hl.bind(mod .. " + F3", popup("status"))     -- external F3: the system window
+hl.bind(mod .. " + F4", popup("ai"))         -- the AI window
+hl.bind(mod .. " + F5", hl.dsp.exec_cmd(tools.wpctl .. " set-mute @DEFAULT_AUDIO_SOURCE@ toggle"))  -- mic mute
+hl.bind(mod .. " + F6", popup("overview"))   -- the overview
 
 ----------------------------------------------------------------------
 -- Power button: lock the screen (a tap never powers off, see modules/system/power.nix)

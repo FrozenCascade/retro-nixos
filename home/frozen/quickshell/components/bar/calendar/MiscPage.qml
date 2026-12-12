@@ -1,6 +1,8 @@
 import QtQuick
 import qs
 import qs.components.shared
+import qs.data
+import qs.system
 import "../../../lib/commands.js" as Commands
 
 // The third tab, "MISC": handy commands (click to copy, listed in lib/commands.js) and how old the flake inputs are.

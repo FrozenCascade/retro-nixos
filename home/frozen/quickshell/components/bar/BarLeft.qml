@@ -3,6 +3,8 @@ import qs
 import qs.components.bar.quick
 import qs.components.bar.system
 import qs.components.bar.weather
+import qs.data
+import qs.system
 
 // The left end of the bar: pin, system, weather and quick buttons, each followed by a separator.
 // It only wires buttons to the two controllers; what each button looks like is in its own file.

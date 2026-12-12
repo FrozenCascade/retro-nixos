@@ -1,6 +1,8 @@
 import QtQuick
 import qs
 import qs.components.shared
+import qs.data
+import qs.system
 import "../../../lib/calendar.js" as Cal
 
 // The second tab: add reminders and events, switch things on and off, pick holiday sources and the time zone.
@@ -339,6 +341,65 @@ Item {
         }
 
         CheckRow { label: "ALSO CHANGE THE SYSTEM TIME ZONE (ASKS FOR PASSWORD)"; checked: CalendarStore.settings.alsoSystemZone; onToggled: v => CalendarStore.setSetting("alsoSystemZone", v) }
+
+        // ---- clock scroll ----
+        SectionHead { width: parent.width; text: "CLOCK SCROLL ZONES" }
+
+        Text {
+          width: parent.width
+          wrapMode: Text.WordWrap
+          text: "SCROLLING ON THE BAR CLOCK STEPS THROUGH THESE (UP = PREVIOUS, DOWN = NEXT)"
+          color: Theme.fgDim
+          font.family: Theme.fontMono
+          font.bold: true
+          font.pointSize: Theme.fontSize - 2
+        }
+
+        Flow {
+          width: parent.width
+          spacing: 6
+          Repeater {
+            model: CalendarStore.settings.cycleZones
+            delegate: Row {
+              required property string modelData
+              spacing: 4
+              Text {
+                anchors.verticalCenter: parent.verticalCenter
+                text: modelData === "" ? "SYSTEM" : modelData
+                color: modelData === Clock.zone ? Theme.orange : Theme.fg      // orange = the one showing now
+                font.family: Theme.fontMono
+                font.bold: true
+                font.pointSize: Theme.fontSize - 1
+              }
+              MiniButton { text: "x"; danger: true; onClicked: CalendarStore.removeCycleZone(modelData) }
+            }
+          }
+        }
+
+        FieldBox { id: cycleField; width: parent.width; height: 26; placeholder: "ADD A ZONE (TOKYO, CHICAGO...)"; onEscaped: page.leaveField() }
+
+        Column {
+          width: parent.width
+          spacing: 4
+          Repeater {
+            model: Clock.findZones(cycleField.text, 6)
+            delegate: MiniButton {
+              required property string modelData
+              width: col.width
+              text: modelData
+              onClicked: {
+                CalendarStore.addCycleZone(modelData);
+                cycleField.text = "";
+              }
+            }
+          }
+        }
+
+        Row {
+          spacing: 6
+          MiniButton { height: 26; text: "ADD SYSTEM ZONE"; onClicked: CalendarStore.addCycleZone("") }
+          MiniButton { height: 26; text: "ADD CURRENT ZONE"; onClicked: CalendarStore.addCycleZone(Clock.zone) }
+        }
       }
     }
   }

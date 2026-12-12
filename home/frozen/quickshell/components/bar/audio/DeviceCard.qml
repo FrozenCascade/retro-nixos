@@ -2,6 +2,7 @@ import QtQuick
 import qs
 import qs.components.shared
 import qs.components.bar.tools
+import qs.system
 
 // One sound device, laid out like KDE's audio widget: icon, name, slider with percentage, and the
 // buttons for MAX (volume up to 150%), mute and "default device". The microphone also gets TEST.

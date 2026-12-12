@@ -17,7 +17,7 @@
   users.users.frozen.extraGroups = [ "libvirtd" ];
 
   environment.systemPackages = with pkgs; [
-    virt-viewer       # standalone console window
-    spice-gtk         # clipboard and display sharing with guests
+    virt-viewer # standalone console window
+    spice-gtk # clipboard and display sharing with guests
   ];
 }

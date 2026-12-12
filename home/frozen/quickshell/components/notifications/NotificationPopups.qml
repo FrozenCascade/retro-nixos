@@ -3,6 +3,8 @@ import Quickshell.Wayland
 import Quickshell.Services.Notifications
 import QtQuick
 import qs
+import qs.data
+import qs.system
 
 // Takes over desktop notifications and shows them as a stack in the top right corner.
 Scope {

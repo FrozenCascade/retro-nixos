@@ -1,5 +1,6 @@
 import QtQuick
 import qs
+import qs.desktop
 
 // MATRIX: falling characters on a dark background. Colour, speed and density are set per monitor in the
 // Display window. It only paints while it is the active mode (the layer unloads it otherwise).

@@ -2,6 +2,7 @@ import QtQuick
 import qs
 import qs.components.shared
 import qs.components.bar.calendar
+import qs.data
 
 // Past notifications, grouped by app. Each one has: REPOP (show it again as a popup, without sending a
 // new notification), COPY, and delete. Click the text to expand a long message.

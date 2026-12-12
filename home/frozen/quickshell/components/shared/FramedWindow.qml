@@ -1,6 +1,7 @@
 import Quickshell
 import QtQuick
 import qs
+import qs.desktop
 
 // The floating window every panel shares: hard shadow, retro frame, title bar, and the rule
 // "an unpinned panel closes when it loses the keyboard". Put the panel's contents inside it;

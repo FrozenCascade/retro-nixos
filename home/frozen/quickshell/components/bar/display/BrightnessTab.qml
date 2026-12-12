@@ -3,6 +3,7 @@ import QtQuick
 import qs
 import qs.components.shared
 import qs.components.bar.calendar
+import qs.system
 
 // The BRIGHTNESS tab: one card per monitor. A monitor that does not answer DDC/CI (or sits behind an HDMI
 // splitter) is dimmed in software instead, and the tab says so.

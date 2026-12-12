@@ -23,7 +23,9 @@ let
   toEntry =
     id: app:
     # name is required by the format, so it falls back to the id
-    { name = id; }
+    {
+      name = id;
+    }
     // lib.getAttrs (lib.filter (field: app ? ${field}) entryFields) app
     // lib.optionalAttrs (app.hide or false) { noDisplay = true; };
 

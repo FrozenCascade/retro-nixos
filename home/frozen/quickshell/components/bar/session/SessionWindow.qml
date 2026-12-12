@@ -2,9 +2,11 @@ import QtQuick
 import qs
 import qs.components.shared
 import qs.components.bar.tools
+import qs.data
+import qs.system
 
-// Session: two tabs. USER is you, the switches, your status apps and the notification history;
-// SYSTEM is a summary of this machine and the power buttons.
+// Session: three tabs. USER is you, the switches, your status apps and the notification history,
+// CURSOR is the mouse and the touchpad, SYSTEM is a summary of this machine and the power buttons.
 // To add a tab: put its file in this folder, add its name to tabNames and a page below.
 ToolWindow {
   id: win
@@ -13,10 +15,13 @@ ToolWindow {
   title: "SESSION"
 
   property int tab: 0
-  readonly property var tabNames: ["USER", "SYSTEM"]
+  readonly property var tabNames: ["USER", "CURSOR", "SYSTEM"]
+
+  // the tab the window opens on, counted from 0 in tabNames (0 = USER)
+  readonly property int homeTab: 0
 
   onOpened: {
-    tab = 0;
+    tab = homeTab;
     NotifStore.markRead();
     SessionState.refreshFacts();
   }
@@ -25,7 +30,7 @@ ToolWindow {
     tab = Math.max(0, Math.min(tabNames.length - 1, i));
   }
 
-  // Ctrl+1..2 or PageUp/PageDown change the tab
+  // Ctrl+1..3 or PageUp/PageDown change the tab
   onKeyPressed: event => {
     if ((event.modifiers & Qt.ControlModifier) && event.key >= Qt.Key_1 && event.key < Qt.Key_1 + tabNames.length) {
       select(event.key - Qt.Key_1);
@@ -65,6 +70,7 @@ ToolWindow {
     height: parent.height - 42
 
     UserTab { anchors.fill: parent; visible: win.tab === 0; window: win.window }
-    SystemTab { anchors.fill: parent; visible: win.tab === 1 }
+    CursorTab { anchors.fill: parent; visible: win.tab === 1 }
+    SystemTab { anchors.fill: parent; visible: win.tab === 2 }
   }
 }

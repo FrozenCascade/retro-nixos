@@ -2,6 +2,7 @@ import Quickshell
 import Quickshell.Io
 import QtQuick
 import qs
+import qs.data
 
 // The "Radar" tab: a dark map you can drag and zoom, with animated rain radar over it.
 Item {

@@ -1,6 +1,7 @@
 import Quickshell.Io
 import QtQuick
 import qs
+import qs.system
 
 // What the keyboard can ask of the bar:  qs ipc call bar <function>
 //   toggle <popup>   status, weather, quick, calendar, overview, ai, tool-audio, tool-display,

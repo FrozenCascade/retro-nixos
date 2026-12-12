@@ -1,5 +1,6 @@
 import QtQuick
 import qs
+import qs.system
 import "../../lib/calendar.js" as Cal
 
 // Middle of the lock window: your photo, the time and the password box.

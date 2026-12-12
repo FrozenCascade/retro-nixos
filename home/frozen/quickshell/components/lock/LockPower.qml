@@ -1,6 +1,7 @@
 import QtQuick
 import qs
 import qs.components.bar.tools
+import qs.system
 
 // The row of session keys along the bottom of the lock window. Keys with `confirm: true` ask "SURE?"
 // first (a second click within three seconds does it); sleep does not, since waking it up undoes it.

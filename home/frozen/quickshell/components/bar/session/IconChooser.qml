@@ -1,5 +1,6 @@
 import QtQuick
 import qs
+import qs.system
 
 // Pick a picture from ~/Pictures to be your user icon (copied to ~/.face, which KDE and SDDM read).
 Rectangle {

@@ -6,6 +6,10 @@ import qs.components.bar.connections
 import qs.components.bar.display
 import qs.components.bar.session
 import qs.components.bar.studio
+import qs.data
+import qs.desktop
+import qs.studio
+import qs.system
 
 // The group of tool buttons (AI, audio, display, connections, session), each followed by a separator, and the windows they open.
 // Studio comes first: a wide song key and a play/pause key (StudioBarGroup), then the volume key and the rest.

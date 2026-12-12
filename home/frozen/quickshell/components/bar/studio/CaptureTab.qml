@@ -2,6 +2,7 @@ import QtQuick
 import qs
 import qs.components.shared
 import qs.components.bar.calendar
+import qs.studio
 
 // Screenshots. A capture always goes to the clipboard; SAVE and ANNOTATE come afterwards
 // (here, or as buttons on the notification). The work is done by studio-shot (studio.nix).

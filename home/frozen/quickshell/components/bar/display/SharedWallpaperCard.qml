@@ -3,6 +3,7 @@ import qs
 import qs.components.shared
 import qs.components.bar.tools
 import qs.components.bar.calendar
+import qs.desktop
 
 // The wallpaper options that both monitors share: colours, music layout, rain and the audio bars.
 // They are kept once in WallpaperState (see its perMonitor list), so this card needs no monitor.

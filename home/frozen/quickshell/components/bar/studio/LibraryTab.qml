@@ -2,6 +2,7 @@ import QtQuick
 import qs
 import qs.components.shared
 import qs.components.bar.calendar
+import qs.studio
 
 // A small playlist player for music files and folders (mpv in the background, see StudioLibrary).
 // While it plays it is also a player in the PLAYER tab and on the bar.

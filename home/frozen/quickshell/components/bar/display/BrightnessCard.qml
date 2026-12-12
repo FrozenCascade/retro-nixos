@@ -2,6 +2,7 @@ import QtQuick
 import qs
 import qs.components.shared
 import qs.components.bar.tools
+import qs.system
 
 // One monitor: a bulb, its name, a brightness slider, and how it is controlled (PANEL, DDC or SOFTWARE).
 // The laptop panel also gets the button that switches its screen off.

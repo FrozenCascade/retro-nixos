@@ -2,6 +2,7 @@ import QtQuick
 import qs
 import qs.components.shared
 import qs.components.bar.tools
+import qs.system
 
 // Connections: four big switches on top (Wi-Fi, Bluetooth, VPN, Airplane), and a tab for each kind of
 // connection below. All state lives in NetState.

@@ -26,7 +26,7 @@ local ok, err = pcall(function()
     bind("U", app("spotify"))
     bind("I", app("inkscape"))
     bind("S", app("steam"))
-    bind("D", app("vpn-bypass vesktop"))         -- Discord, started outside the VPN (settings.nix: bypassVpn)
+    bind("D", app("flatpak run dev.vencord.Vesktop"))  -- Discord, outside the VPN (modules/system/vpn-bypass.nix)
     bind("K", app("krita"))
     bind("B", app("flatpak run org.vinegarhq.Sober"))
     bind("N", app("flatpak run io.mrarm.mcpelauncher"))
@@ -52,5 +52,7 @@ local ok, err = pcall(function()
     bind("slash", hl.dsp.window.pin({ action = "toggle" }))
     bind("comma",  function() step_workspace(-1) end)
     bind("period", function() step_workspace(1)  end)
+    bind("SHIFT + comma",  function() move_window_step(-1) end)   -- window to the workspace on the left
+    bind("SHIFT + period", function() move_window_step(1)  end)   -- ... and on the right
 end)
 if not ok then print("shortcuts.lua: " .. tostring(err)) end

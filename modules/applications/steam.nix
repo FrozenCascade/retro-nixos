@@ -4,14 +4,14 @@
 {
   programs.steam = {
     enable = true;
-    remotePlay.openFirewall = true;             # Steam Remote Play
+    remotePlay.openFirewall = true; # Steam Remote Play
     localNetworkGameTransfers.openFirewall = true;
-    dedicatedServer.openFirewall = false;       # only for hosting game servers
+    dedicatedServer.openFirewall = false; # only for hosting game servers
 
     # extra Proton builds, pick one per game under Properties > Compatibility
     extraCompatPackages = [ pkgs.proton-ge-bin ];
 
-    gamescopeSession.enable = true;             # "Steam (gamescope)" session, also handy as a wrapper
+    gamescopeSession.enable = true; # "Steam (gamescope)" session, also handy as a wrapper
   };
 
   # per-game boost: set the launch option to `gamemoderun %command%`
@@ -21,7 +21,7 @@
   hardware.graphics.enable32Bit = true;
 
   environment.systemPackages = with pkgs; [
-    mangohud        # overlay: launch option `mangohud %command%`
-    protontricks    # fix up Proton prefixes
+    mangohud # overlay: launch option `mangohud %command%`
+    protontricks # fix up Proton prefixes
   ];
 }

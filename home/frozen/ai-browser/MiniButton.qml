@@ -10,6 +10,7 @@ Item {
   property real padX: 8
 
   signal clicked
+  signal middleClicked          // middle click, e.g. to shut a window down
 
   implicitWidth: Math.max(24, label.implicitWidth + padX * 2)
   implicitHeight: 22
@@ -54,6 +55,7 @@ Item {
     anchors.fill: parent
     hoverEnabled: true
     cursorShape: Qt.PointingHandCursor
-    onClicked: btn.clicked()
+    acceptedButtons: Qt.LeftButton | Qt.MiddleButton
+    onClicked: mouse => mouse.button === Qt.MiddleButton ? btn.middleClicked() : btn.clicked()
   }
 }

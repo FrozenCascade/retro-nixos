@@ -1,6 +1,7 @@
 import QtQuick
 import qs
 import qs.components.shared
+import qs.system
 
 // Your fingerprints. Click an empty finger to add it (the reader asks for several touches); click a
 // marked one to remove it. What is saved here opens the lock screen and answers sudo's password question.

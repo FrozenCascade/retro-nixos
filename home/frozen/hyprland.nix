@@ -1,12 +1,31 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   settings = import ./settings-load.nix { inherit lib; };
   toLua = import ./lib/lua.nix { inherit lib; };
 
   c = config.lib.stylix.colors;
   names = [
-    "base00" "base01" "base02" "base03" "base04" "base05" "base06" "base07"
-    "base08" "base09" "base0A" "base0B" "base0C" "base0D" "base0E" "base0F"
+    "base00"
+    "base01"
+    "base02"
+    "base03"
+    "base04"
+    "base05"
+    "base06"
+    "base07"
+    "base08"
+    "base09"
+    "base0A"
+    "base0B"
+    "base0C"
+    "base0D"
+    "base0E"
+    "base0F"
   ];
   entries = lib.concatMapStringsSep "\n" (n: "  ${n} = \"${c.${n}}\",") names;
   themeLua = ''
@@ -27,6 +46,15 @@ let
       workspace_count  = ${toString settings.workspaceCount},
       kb_layout        = "${lib.concatMapStringsSep "," (l: l.code) settings.keyboardLayouts}",
       kb_variant       = "${lib.concatMapStringsSep "," (l: l.variant) settings.keyboardLayouts}",
+      pointer_sensitivity = ${toString settings.pointer.sensitivity},
+      pointer_accel       = "${settings.pointer.accelProfile}",
+      scroll_factor       = ${toString settings.pointer.scrollFactor},
+      touchpad_natural_scroll = ${lib.boolToString settings.pointer.touchpad.naturalScroll},
+      touchpad_tap            = ${lib.boolToString settings.pointer.touchpad.tapToClick},
+      touchpad_typing         = ${lib.boolToString settings.pointer.touchpad.disableWhileTyping},
+      touchpad_clickfinger    = ${lib.boolToString settings.pointer.touchpad.clickfinger},
+      touchpad_drag_lock      = ${lib.boolToString settings.pointer.touchpad.dragLock},
+      touchpad_scroll         = ${toString settings.pointer.touchpad.scrollFactor},
     }
 
   '';
@@ -41,11 +69,21 @@ let
 
   '';
 
+  # ---- edit here ----
+  # hypr-dynamic-cursors (shake the mouse to find the cursor). Off for now: the build of 2026-07-21 fails against
+  # Hyprland 0.57 (the one in NixOS 26.11). Set true to try again after a `nix flake update`.
+  dynamicCursors = false;
+  dynamicCursorsLua =
+    if dynamicCursors then
+      "\"${pkgs.hyprlandPlugins.hypr-dynamic-cursors}/lib/libhypr-dynamic-cursors.so\""
+    else
+      "false";
+
   # Plugin library paths from Nix
   pluginsLua = ''
     -- Generated from Nix: plugin library paths
     local plugin_paths = {
-      dynamic_cursors = "${pkgs.hyprlandPlugins.hypr-dynamic-cursors}/lib/libhypr-dynamic-cursors.so",
+      dynamic_cursors = ${dynamicCursorsLua},
     }
 
   '';

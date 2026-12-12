@@ -3,6 +3,8 @@ import qs
 import qs.components.shared
 import qs.components.bar.calendar
 import qs.components.bar.tools
+import qs.desktop
+import qs.studio
 
 // Whatever is playing (Mpris): the cover with a disc turning behind it, title, seek bar and the transport
 // buttons. The same player is controlled from the bar (see StudioState for what each click and wheel does).

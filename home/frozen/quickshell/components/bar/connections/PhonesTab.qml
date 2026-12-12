@@ -2,10 +2,11 @@ import QtQuick
 import qs
 import qs.components.shared
 import qs.components.bar.calendar
+import qs.system
 import "../../../lib/net.js" as Net
 
 // The PHONES tab (KDE Connect), so the KDE Connect app is not needed: pair and unpair, answer a pairing request
-// from the phone, and for the picked phone ping, ring, send the clipboard, text or a link, an SMS, open its
+// from the phone, and for the picked phone ping, ring, send the clipboard, text or a link, the SMS app, open its
 // files, and send files by dropping them on the box at the bottom. Also what arrived lately.
 Item {
   id: page
@@ -74,7 +75,7 @@ Item {
           glyph: page.kindGlyph(d.type)
           glyphTint: d.reachable ? Theme.fg : Theme.fgDim
           title: d.name
-          sub: (d.paired ? "PAIRED" : (d.pairRequested ? "WANTS TO PAIR" : "NOT PAIRED")) + (d.reachable ? "   ONLINE" : "   OFFLINE") + (d.charge >= 0 ? "   BATTERY " + d.charge + "%" : "")
+          sub: (d.paired ? "PAIRED" : (d.pairRequested ? "WANTS TO PAIR" : "NOT PAIRED")) + (d.reachable ? "   ONLINE" : "   OFFLINE") + (d.charge >= 0 ? "   BATTERY " + d.charge + "%" : "") + (d.address ? "   " + d.address : "")
           subTint: d.pairRequested && !d.paired ? Theme.orange : Theme.fgDim
           highlight: d.id === NetState.phoneId
           onClicked: NetState.phoneId = d.id
@@ -121,6 +122,7 @@ Item {
         MiniButton { text: "RING"; onClicked: NetState.phoneDo(NetState.phoneId, "--ring") }
         MiniButton { text: "SEND CLIPBOARD"; onClicked: NetState.phoneDo(NetState.phoneId, "--send-clipboard") }
         MiniButton { text: "OPEN FILES"; onClicked: NetState.phoneFiles(NetState.phoneId) }
+        MiniButton { text: "OPEN SMS"; onClicked: NetState.openSms() }
       }
 
       Row {
@@ -142,37 +144,6 @@ Item {
           function go() {
             NetState.phoneShareText(NetState.phoneId, textBox.text);
             textBox.text = "";
-          }
-
-          onClicked: go()
-        }
-      }
-
-      Row {
-        visible: page.canAct
-        width: parent.width
-        spacing: 6
-
-        FieldBox {
-          id: smsNumber
-          width: 110
-          placeholder: "NUMBER"
-        }
-
-        FieldBox {
-          id: smsText
-          width: parent.width - 110 - sendSms.width - 12
-          placeholder: "SMS TEXT"
-          onAccepted: sendSms.go()
-        }
-
-        MiniButton {
-          id: sendSms
-          text: "SMS"
-
-          function go() {
-            NetState.phoneSms(NetState.phoneId, smsNumber.text, smsText.text);
-            smsText.text = "";
           }
 
           onClicked: go()

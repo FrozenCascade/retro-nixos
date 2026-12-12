@@ -6,7 +6,7 @@
 # It is a Java program and needs X11, which Hyprland provides through XWayland. Its memory limits are the ones from
 # the program's own gprojector.sh.
 let
-  dir = "$HOME/Applications/G.ProjectorJ";                  # change this if you keep the folder elsewhere
+  dir = "$HOME/Applications/G.ProjectorJ"; # change this if you keep the folder elsewhere
 
   launcher = pkgs.writeShellScriptBin "gprojector" ''
     if [ ! -f "${dir}/jars/G.Projector.jar" ]; then
@@ -26,7 +26,10 @@ in
       comment = "Map projections";
       exec = "gprojector %F";
       icon = "kimagemapeditor";
-      categories = [ "Graphics" "Science" ];
+      categories = [
+        "Graphics"
+        "Science"
+      ];
     })
   ];
 }

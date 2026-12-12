@@ -1,5 +1,6 @@
 import QtQuick
 import qs
+import qs.data
 
 // The "Forecast" tab: the next 24 hours as a smooth scrolling strip, then the next 7 days.
 Flickable {

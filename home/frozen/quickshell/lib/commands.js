@@ -160,7 +160,7 @@ const groups = [
       { title: "INPUT REMAPPER: IS IT RUNNING", lines: ["systemctl status input-remapper --no-pager", "systemctl --user status input-remapper-autoload --no-pager"] },
       { title: "INPUT REMAPPER: APPLY THE PRESETS NOW", lines: ["input-remapper-control --command autoload"] },
       { title: "SCREEN SHARING DOES NOTHING", lines: ["systemctl --user status xdg-desktop-portal-hyprland --no-pager", "journalctl --user -b -u xdg-desktop-portal-hyprland --no-pager | tail -20", "echo $NIXOS_OZONE_WL"] },
-      { title: "START A PROGRAM OUTSIDE THE VPN", lines: ["vpn-bypass vesktop"] }
+      { title: "START A PROGRAM OUTSIDE THE VPN", lines: ["vpn-bypass <program>", "# Flatpak apps need no command: list them in modules/system/vpn-bypass.nix"] }
     ]
   },
   {

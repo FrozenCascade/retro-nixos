@@ -1,6 +1,8 @@
 import QtQuick
 import qs
 import qs.components.shared
+import qs.data
+import qs.system
 
 // The quick window: notes, clipboard history and keyboard layouts in one place.
 //

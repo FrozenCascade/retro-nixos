@@ -2,6 +2,7 @@ import Quickshell.Services.Mpris
 import QtQuick
 import "../../lib/playerArt.js" as PlayerArt
 import qs
+import qs.data
 
 // Right side of the lock window: what is playing, with previous / play / next.
 Rectangle {

@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import qs
 import qs.components.shared
+import qs.data
 
 // CLIPBOARD: starred entries first, then the history from cliphist.
 // Offers the same page interface as NotesPage (see the comment there).

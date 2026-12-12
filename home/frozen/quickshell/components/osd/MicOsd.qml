@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell.Io
 import qs
+import qs.system
 
 // The microphone indicator. It appears when the mic key in the bar changes the mic volume (wheel) or mutes
 // it (middle click), not for every change: some apps adjust the mic by themselves and would keep it popping up.

@@ -4,6 +4,7 @@ import Quickshell.Wayland
 import Quickshell.Services.Pam
 import QtQuick
 import qs
+import qs.system
 
 // The lock screen. Lock with the Lock button in the Session window, `qs ipc call lock lock`, or let
 // hypridle do it after 5 idle minutes. Your password is checked by PAM (the "quickshell-lock" service

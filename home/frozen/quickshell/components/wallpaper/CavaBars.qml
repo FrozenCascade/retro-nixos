@@ -1,5 +1,6 @@
 import QtQuick
 import qs
+import qs.desktop
 
 // Audio bars from cava, filling this item: the bars grow upward from its bottom edge.
 // Counts itself as a user of the cava feed while shown, so cava runs only when a bar display is on screen.

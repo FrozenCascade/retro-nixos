@@ -17,7 +17,9 @@ let
     else if builtins.isList value then
       "{ ${lib.concatMapStringsSep ", " toLua value} }"
     else if builtins.isAttrs value then
-      "{ ${lib.concatStringsSep ", " (lib.mapAttrsToList (k: v: "[${builtins.toJSON k}] = ${toLua v}") value)} }"
+      "{ ${
+        lib.concatStringsSep ", " (lib.mapAttrsToList (k: v: "[${builtins.toJSON k}] = ${toLua v}") value)
+      } }"
     else
       throw "toLua: cannot convert a value of type ${builtins.typeOf value}";
 in

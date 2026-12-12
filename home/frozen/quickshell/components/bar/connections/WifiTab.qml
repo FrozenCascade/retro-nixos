@@ -2,6 +2,7 @@ import QtQuick
 import qs
 import qs.components.shared
 import qs.components.bar.calendar
+import qs.system
 
 // The WI-FI tab: networks in range, the connected one first. A new secured network asks for its password
 // in a box under its row. Saved networks reconnect without one.

@@ -1,6 +1,7 @@
 import QtQuick
 import qs
 import qs.components.shared
+import qs.data
 
 // The weather button in the top bar: [icon] 61°F
 Item {
@@ -65,6 +66,18 @@ Item {
     hoverEnabled: true
     cursorShape: Qt.PointingHandCursor
     acceptedButtons: Qt.LeftButton | Qt.MiddleButton
+
+    property real wheelAccum: 0
+
+    // scrolling steps through the saved places: up = the previous one, down = the next one
+    onWheel: wheel => {
+      wheel.accepted = true;
+      wheelAccum += wheel.angleDelta.y;
+      if (Math.abs(wheelAccum) < 120)
+        return;
+      Weather.stepPlace(wheelAccum > 0 ? -1 : 1);
+      wheelAccum = 0;
+    }
 
     onClicked: mouse => {
       if (mouse.button === Qt.MiddleButton)

@@ -2,6 +2,7 @@ import QtQuick
 import qs
 import qs.components.shared
 import qs.components.bar.tools
+import qs.studio
 
 // Studio: media player, playlist library, screenshots, screen recording and downloads.
 // To add a tab: put its file in this folder, add its name to tabNames and a page below.

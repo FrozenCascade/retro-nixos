@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 # Two steps after a while without keyboard or mouse. hypridle watches for idleness and does not count while
 # something holds an idle inhibitor: the STAY AWAKE switch in the Session window, or a video player.
@@ -9,7 +14,7 @@
 # so waking the laptop shows the lock screen, never the desktop.
 let
   settings = import ./settings-load.nix { inherit lib; };
-  lockMinutes = settings.power.lockMinutes;           # both are set in settings.nix (power)
+  lockMinutes = settings.power.lockMinutes; # both are set in settings.nix (power)
   suspendMinutes = settings.power.suspendMinutes;
 
   # hypridle runs these with a bare PATH, so say where `qs` lives
@@ -28,8 +33,8 @@ in
     enable = true;
     settings = {
       general = {
-        lock_cmd = "${qs} lock";                     # loginctl lock-session
-        before_sleep_cmd = "${qs} lock";             # a manual suspend also locks
+        lock_cmd = "${qs} lock"; # loginctl lock-session
+        before_sleep_cmd = "${qs} lock"; # a manual suspend also locks
       };
 
       listener = [

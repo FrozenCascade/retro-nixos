@@ -13,7 +13,9 @@
 # Programs that are already open keep their old connection, so restart them. To check it works:
 #   curl -s https://ifconfig.me ; vpn-bypass curl -s https://ifconfig.me     (two different addresses with the VPN on)
 let
-  mark = "0x4e47";        # any number the VPN does not use
+  flatpakIds = [ "dev.vencord.Vesktop" ]; # Flatpak apps that skip the VPN, by Flathub ID (`flatpak list`)
+  pollSeconds = "0.5"; # how soon a newly started app is noticed
+  mark = "0x4e47"; # any number the VPN does not use
   ip = "${pkgs.iproute2}/bin/ip";
 
   helper = pkgs.runCommandCC "vpn-bypass" { } ''
@@ -51,4 +53,50 @@ in
     iptables -t nat -D POSTROUTING -m mark --mark ${mark} ! -o lo -j MASQUERADE 2>/dev/null || true
     ${ip} rule del fwmark ${mark} lookup main pref 10 2>/dev/null || true
   '';
+
+  # Flatpak apps run in their own systemd scope (app-flatpak-<ID>-<number>.scope) and cannot be started with a
+  # changed group, so they are found by that scope instead. This service looks (every `pollSeconds`) for running
+  # scopes of the apps in `flatpakIds` and keeps a small nftables table with one rule per scope that gives its
+  # traffic the same mark as above. Routing and NAT are already set up for that mark, so nothing else is needed.
+  # Cost: a glob and a sleep twice a second, and the table is only rewritten when an app starts or quits.
+  systemd.services.vpn-bypass-flatpak = {
+    description = "Send the listed Flatpak apps around the VPN";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "firewall.service" ];
+    path = [
+      pkgs.nftables
+      pkgs.coreutils
+    ];
+    serviceConfig = {
+      Restart = "on-failure";
+      ExecStopPost = "-${pkgs.nftables}/bin/nft delete table ip vpnbypass";
+    };
+    script = ''
+      cgroups=/sys/fs/cgroup
+      last=none
+      while true; do
+        rules=""
+        for id in ${builtins.concatStringsSep " " flatpakIds}; do
+          # level 5 = user.slice / user-N.slice / user@N.service / app.slice / the scope
+          for dir in $cgroups/user.slice/user-*.slice/user@*.service/app.slice/app-flatpak-$id-*.scope; do
+            [ -d "$dir" ] || continue
+            rules="''${rules}$(printf 'add rule ip vpnbypass out socket cgroupv2 level 5 "%s" meta mark set ${mark}' "''${dir#$cgroups/}")"$'\n'
+          done
+        done
+        if [ "$rules" != "$last" ]; then
+          if nft -f - <<EOF
+      add table ip vpnbypass
+      delete table ip vpnbypass
+      add table ip vpnbypass
+      add chain ip vpnbypass out { type route hook output priority mangle; policy accept; }
+      $rules
+      EOF
+          then
+            last="$rules"       # a scope that vanished meanwhile makes nft refuse; the next round retries
+          fi
+        fi
+        sleep ${pollSeconds}
+      done
+    '';
+  };
 }

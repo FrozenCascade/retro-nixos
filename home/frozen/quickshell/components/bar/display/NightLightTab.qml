@@ -3,6 +3,7 @@ import qs
 import qs.components.shared
 import qs.components.bar.tools
 import qs.components.bar.calendar
+import qs.system
 import "../../../lib/display.js" as Disp
 
 // The NIGHT LIGHT tab: a warm tint through hyprsunset. A switch, the temperature, and an optional

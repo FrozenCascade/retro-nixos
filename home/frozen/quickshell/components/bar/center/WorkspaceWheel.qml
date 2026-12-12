@@ -1,5 +1,6 @@
 import QtQuick
 import qs
+import qs.desktop
 
 // Scrolling steps through the workspaces: up = the previous one, down = the next one (wrapping around).
 // Put one inside a button or a section and call handle() from the onWheel of the MouseArea there:

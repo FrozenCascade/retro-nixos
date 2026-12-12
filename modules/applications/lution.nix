@@ -5,7 +5,7 @@
 #   install -Dm755 ~/Downloads/Lution-x86_64 ~/Applications/Lution/Lution-x86_64
 # Its name, icon and description for the launcher, bar and dock are in settings.nix (apps."lution").
 let
-  program = "$HOME/Applications/Lution/Lution-x86_64";      # change this if you keep the file elsewhere
+  program = "$HOME/Applications/Lution/Lution-x86_64"; # change this if you keep the file elsewhere
 
   launcher = pkgs.writeShellScriptBin "lution" ''
     if [ ! -x "${program}" ]; then

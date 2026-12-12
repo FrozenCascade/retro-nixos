@@ -2,6 +2,7 @@ import Quickshell
 import QtQuick
 import qs
 import qs.components.shared
+import qs.system
 
 // The system popup. The bar tells it where to open, whether it is open, and whether it is pinned.
 Item {

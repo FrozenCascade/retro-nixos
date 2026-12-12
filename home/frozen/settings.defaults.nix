@@ -6,22 +6,40 @@
 {
   # ---- screens and workspaces ----
   # Monitor names: `hyprctl monitors`
-  externalMonitor = "HDMI-A-1";   # numbered workspaces 1..workspaceCount live here (and the top bar)
-  laptopMonitor   = "eDP-1";      # the single laptop workspace lives here
-  laptopWorkspace = "laptop";     # name of that workspace (key: `)
-  workspaceCount  = 6;            # numbered workspaces on the external monitor (1 to 10)
+  externalMonitor = "HDMI-A-1"; # numbered workspaces 1..workspaceCount live here (and the top bar)
+  laptopMonitor = "eDP-1"; # the single laptop workspace lives here
+  laptopWorkspace = "laptop"; # name of that workspace (key: `)
+  workspaceCount = 6; # numbered workspaces on the external monitor (1 to 10)
 
   # Optional label for the laptop workspace in the shell (null = built-in name)
   laptopName = null;
 
   # Names shown for the numbered workspaces, in order. glyph: the character, reading: how it is read.
   workspaceNames = [
-    { glyph = "一"; reading = "Yī"; }
-    { glyph = "二"; reading = "Èr"; }
-    { glyph = "三"; reading = "Sān"; }
-    { glyph = "四"; reading = "Sì"; }
-    { glyph = "五"; reading = "Wǔ"; }
-    { glyph = "六"; reading = "Liù"; }
+    {
+      glyph = "一";
+      reading = "Yī";
+    }
+    {
+      glyph = "二";
+      reading = "Èr";
+    }
+    {
+      glyph = "三";
+      reading = "Sān";
+    }
+    {
+      glyph = "四";
+      reading = "Sì";
+    }
+    {
+      glyph = "五";
+      reading = "Wǔ";
+    }
+    {
+      glyph = "六";
+      reading = "Liù";
+    }
   ];
 
   # ---- keyboard ----
@@ -30,26 +48,57 @@
   #   short:          the label in the quick window
   #   name:           what Hyprland reports as the active keymap: hyprctl devices -j | grep active_keymap
   keyboardLayouts = [
-    { code = "us"; variant = ""; short = "US"; name = "English (US)"; }
+    {
+      code = "us";
+      variant = "";
+      short = "US";
+      name = "English (US)";
+    }
   ];
+
+  # ---- mouse and touchpad ----
+  # sensitivity:  pointer speed from -1.0 (slowest) to 1.0 (fastest); 0 keeps the device's own speed
+  # accelProfile: "flat" = the pointer moves the same distance at any hand speed, "adaptive" = faster flicks go further
+  # scrollFactor: wheel scroll speed, 1.0 = normal
+  pointer = {
+    sensitivity = 0.0;
+    accelProfile = "adaptive";
+    scrollFactor = 1.0;
+
+    # touchpad: the same for every rebuild; the CURSOR tab (Session window) changes them on the spot
+    #   naturalScroll:      content follows the fingers
+    #   tapToClick:         a tap clicks (2 fingers = right click, 3 = middle click)
+    #   disableWhileTyping: ignore the touchpad while keys are pressed
+    #   clickfinger:        a press with 1, 2 or 3 fingers is a left, right or middle click, wherever it lands
+    #   dragLock:           lifting a finger for a moment does not drop what is being dragged
+    #   scrollFactor:       two-finger scroll speed, 1.0 = normal
+    touchpad = {
+      naturalScroll = false;
+      tapToClick = true;
+      disableWhileTyping = true;
+      clickfinger = false;
+      dragLock = false;
+      scrollFactor = 1.0;
+    };
+  };
 
   # ---- power ----
   # Two steps after a while without keyboard or mouse (home/frozen/idle.nix):
   # lock the screen first, then suspend (unless sound is playing).
   power = {
     lockMinutes = 9;
-    suspendMinutes = 10;          # must be larger than lockMinutes
+    suspendMinutes = 10; # must be larger than lockMinutes
   };
 
   # ---- top bar ----
   bar = {
-    height = 36;                  # pixels
-    revealHeight = 4;             # the hover strip at the top edge while the bar is hidden
+    height = 36; # pixels
+    revealHeight = 4; # the hover strip at the top edge while the bar is hidden
   };
 
   # ---- volume and brightness popups ----
   osd = {
-    visibleMs = 1400;             # how long they stay on screen
+    visibleMs = 1400; # how long they stay on screen
   };
 
   # ---- which program opens what ----

@@ -3,6 +3,7 @@ import Quickshell.Wayland
 import QtQuick
 import qs
 import qs.components.shared
+import qs.studio
 
 // Marking up the last screenshot, in the same dimmed full-screen style as the area selector
 // (state: Annotator.qml). One window, on the monitor you are working on, made only while editing.

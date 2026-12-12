@@ -2,6 +2,7 @@ import Quickshell.Wayland
 import QtQuick
 import qs
 import qs.components.shared
+import qs.desktop
 
 // One window in the overview: icon and title.
 //   click        go to the window

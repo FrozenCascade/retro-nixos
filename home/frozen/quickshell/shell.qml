@@ -10,6 +10,8 @@ import qs.components.notifications
 import qs.components.display
 import qs.components.osd
 import qs.components.wallpaper
+import qs.data
+import qs.system
 
 Scope {
   // The top bar lives on this monitor when it is connected,
@@ -52,5 +54,6 @@ Scope {
   Component.onCompleted: {
     CalendarStore.start();
     FlakeAge.start();
+    PointerState.start();
   }
 }

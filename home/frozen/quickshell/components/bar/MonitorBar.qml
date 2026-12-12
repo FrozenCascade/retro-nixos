@@ -3,6 +3,7 @@ import Quickshell.Hyprland
 import QtQuick
 import qs
 import qs.components.bar.center
+import qs.desktop
 
 // The top bar of one monitor: the window, and the layout of what is on it.
 //   AutoHide          when the bar shows (pin, autohide, hide by hand)
@@ -33,6 +34,13 @@ PanelWindow {
 
   // pinned: reserves its space at the top. Autohide: floats over windows.
   exclusionMode: hider.pinned ? ExclusionMode.Auto : ExclusionMode.Ignore
+
+  // tells the desktop icons how much room this bar takes at the top (DesktopStore.reserve)
+  QtObject {
+    readonly property real reserved: hider.pinned ? bar.barHeight : 0
+    onReservedChanged: DesktopStore.setReserve(bar.modelData.name, reserved)
+    Component.onCompleted: DesktopStore.setReserve(bar.modelData.name, reserved)
+  }
 
   // only the visible bar (or the thin reveal strip) receives the mouse
   mask: Region {

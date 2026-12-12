@@ -6,8 +6,8 @@
 {
   services.input-remapper = {
     enable = true;
-    enableUdevRules = true;   # applies saved presets again when a device is plugged in or reconnects
+    enableUdevRules = true; # applies saved presets again when a device is plugged in or reconnects
   };
 
-  hardware.uinput.enable = true;   # lets the service create the remapped virtual devices
+  hardware.uinput.enable = true; # lets the service create the remapped virtual devices
 }

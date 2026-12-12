@@ -2,6 +2,8 @@ import Quickshell.Services.Mpris
 import QtQuick
 import "../../lib/playerArt.js" as PlayerArt
 import qs
+import qs.data
+import qs.desktop
 
 // MUSIC: what is playing (album art, title, artist, previous/play/next) with cava bars.
 // Two layouts, chosen per monitor in the Display window:

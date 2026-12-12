@@ -2,6 +2,7 @@ import QtQuick
 import qs
 import qs.components.shared
 import qs.components.bar.calendar
+import qs.system
 
 // The BLUETOOTH tab: connected devices first, then paired ones, then whatever a scan found.
 // Pairing needs a Bluetooth agent in the session (Blueman's applet provides one).

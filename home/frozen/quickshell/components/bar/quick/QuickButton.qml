@@ -2,6 +2,7 @@ import Quickshell
 import QtQuick
 import qs
 import qs.components.shared
+import qs.system
 
 // The quick-tools button in the top bar: [clipboard] | [caps lock]
 // The caps lock symbol lights up orange while caps lock is on.
@@ -82,12 +83,19 @@ Item {
     }
   }
 
+  // scrolling maximizes (up) or restores (down) the window you are in
+  WindowSizeWheel {
+    id: sizer
+  }
+
   MouseArea {
     id: mouse
     anchors.fill: parent
     hoverEnabled: true
     cursorShape: Qt.PointingHandCursor
     acceptedButtons: Qt.LeftButton | Qt.MiddleButton
+
+    onWheel: wheel => sizer.handle(wheel)
 
     onClicked: mouse => {
       if (mouse.button === Qt.MiddleButton)

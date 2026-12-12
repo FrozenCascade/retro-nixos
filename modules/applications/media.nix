@@ -19,9 +19,9 @@ in
   imports = [ inputs.spicetify-nix.nixosModules.spicetify ];
 
   environment.systemPackages = [
-    pkgs.freetube              # YouTube client
-    pkgs.jellyfin-desktop      # Jellyfin client (Qt), Super + J
-    pkgs.kdePackages.kamoso    # webcam: pictures and video
+    pkgs.freetube # YouTube client
+    pkgs.jellyfin-desktop # Jellyfin client (Qt), Super + J
+    pkgs.kdePackages.kamoso # webcam: pictures and video
   ];
 
   programs.spicetify = {
@@ -29,7 +29,7 @@ in
     theme = {
       name = "Gruvify";
       src = gruvify;
-      appendName = false;      # the theme files are at the top of the folder
+      appendName = false; # the theme files are at the top of the folder
     };
 
     # Extensions: names from spicePkgs.extensions, for example shuffle, hidePodcasts, adblockify

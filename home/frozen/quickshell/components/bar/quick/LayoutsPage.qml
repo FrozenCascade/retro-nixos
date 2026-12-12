@@ -2,6 +2,8 @@ import QtQuick
 import Quickshell
 import qs
 import qs.components.shared
+import qs.data
+import qs.system
 
 // KEYBOARD LAYOUTS: the layouts from settings.nix, the active one marked, starred ones on top.
 // Offers the same page interface as NotesPage (see the comment there).

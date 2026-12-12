@@ -24,11 +24,14 @@
   # the Display window then dims it in software.
   hardware.i2c.enable = true;
 
-  users.users.frozen.extraGroups = [ "video" "i2c" ];
+  users.users.frozen.extraGroups = [
+    "video"
+    "i2c"
+  ];
 
   environment.systemPackages = with pkgs; [
     ddcutil
-    protonvpn-gui
-    sshfs             # "OPEN FILES" in the Phones tab mounts the phone with it
+    proton-vpn
+    sshfs # "OPEN FILES" in the Phones tab mounts the phone with it
   ];
 }

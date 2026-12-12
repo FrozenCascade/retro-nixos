@@ -9,8 +9,11 @@
     genericName = lib.mkDefault "Bluetooth";
     comment = lib.mkDefault "Pair and manage Bluetooth devices";
     exec = lib.mkDefault "blueman-manager";
-    icon = lib.mkForce "blueman-device";             # any icon name in the theme works here
-    categories = lib.mkDefault [ "Settings" "HardwareSettings" ];
+    icon = lib.mkForce "blueman-device"; # any icon name in the theme works here
+    categories = lib.mkDefault [
+      "Settings"
+      "HardwareSettings"
+    ];
     startupNotify = lib.mkDefault true;
   };
 }

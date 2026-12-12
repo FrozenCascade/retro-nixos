@@ -3,6 +3,7 @@ import qs
 import qs.components.shared
 import qs.components.bar.tools
 import qs.components.bar.calendar
+import qs.desktop
 
 // One monitor's wallpaper settings: the mode now, the mode it starts in, its picture, the options of the
 // mode that is on, and the decor. Everything is stored per monitor name by WallpaperState.

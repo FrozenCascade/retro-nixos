@@ -2,6 +2,7 @@ import QtQuick
 import qs
 import qs.components.shared
 import qs.components.bar.calendar
+import qs.studio
 
 // What the two side mouse buttons do (the choices are StudioState.sideChoices).
 Column {

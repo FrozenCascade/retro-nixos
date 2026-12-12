@@ -4,6 +4,7 @@ import Quickshell.Hyprland
 import QtQuick
 import qs
 import qs.components.shared
+import qs.desktop
 
 Scope {
   id: root
@@ -14,8 +15,10 @@ Scope {
     if (open)
       LauncherState.screenName = Hyprland.focusedMonitor ? Hyprland.focusedMonitor.name : "";
     LauncherState.open = open;
-    if (!open)
+    if (!open) {
       pinned = false;
+      DesktopStore.pick = null;
+    }
   }
   onPinnedChanged: LauncherState.pinned = pinned
 
@@ -328,6 +331,11 @@ Scope {
 
     // keepOpen (middle click): start the app but leave the launcher up, to start several in a row
     function launch(entry, keepOpen) {
+      // Add app on the desktop is waiting for an app: this click places it instead of starting it
+      if (DesktopStore.takePick(entry)) {
+        root.close();
+        return;
+      }
       entry.execute();
       if (!root.pinned && !keepOpen)
         root.close();
@@ -986,6 +994,7 @@ Scope {
             property real pressY: 0
             property bool dragging: false
             property bool moved: false           // true once a press turned into a drag, so the release is not a click
+            property bool deskDrag: false         // the app is being carried out to the desktop
 
             onPressed: mouse => {
               pressY = mouse.y;
@@ -998,7 +1007,25 @@ Scope {
                 list.currentIndex = appRow.index;
                 return;
               }
-              if (!(pressedButtons & Qt.LeftButton) || !win.canReorder)
+              if (!(pressedButtons & Qt.LeftButton))
+                return;
+              // outside the launcher window: the app is being carried to the desktop (DesktopStore follows the pointer)
+              const inWin = mapToItem(null, mouse.x, mouse.y);
+              if (inWin.x < 0 || inWin.y < 0 || inWin.x > win.width || inWin.y > win.height) {
+                if (!deskDrag) {
+                  deskDrag = true;
+                  moved = true;
+                  dragging = false;
+                  list.dragFrom = -1;
+                  DesktopStore.dragStart(appRow.modelData);
+                }
+                return;
+              }
+              if (deskDrag) {
+                deskDrag = false;
+                DesktopStore.dragCancel();
+              }
+              if (!win.canReorder)
                 return;
               if (!dragging && Math.abs(mouse.y - pressY) > 8) {
                 dragging = true;
@@ -1014,6 +1041,13 @@ Scope {
 
             // the carried copy is cleared first: moving the entry rebuilds the list and destroys this row
             onReleased: {
+              if (deskDrag) {
+                deskDrag = false;
+                dragging = false;
+                list.dragFrom = -1;
+                DesktopStore.dragEnd();
+                return;
+              }
               const from = list.dragFrom;
               const slot = list.dragSlot;
               const wasDragging = dragging;
@@ -1024,6 +1058,10 @@ Scope {
             }
 
             onCanceled: {
+              if (deskDrag) {
+                deskDrag = false;
+                DesktopStore.dragCancel();
+              }
               dragging = false;
               list.dragFrom = -1;
             }

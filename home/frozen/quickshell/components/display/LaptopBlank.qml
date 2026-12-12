@@ -2,6 +2,7 @@ import Quickshell
 import Quickshell.Wayland
 import QtQuick
 import qs
+import qs.system
 
 // The laptop screen switched off: a black cover over it, with a very dim notice that fades in and out
 // now and then. A click or a touch brings the screen back; moving the pointer over it does not.

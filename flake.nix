@@ -2,21 +2,21 @@
   description = "frozen's NixOS config";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     stylix = {
-      url = "github:nix-community/stylix/release-26.05";
+      url = "github:nix-community/stylix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # Secure Boot (modules/system/secure-boot.nix)
     lanzaboote = {
-      url = "github:nix-community/lanzaboote/v0.4.3";
+      url = "github:nix-community/lanzaboote/v1.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -24,7 +24,7 @@
       url = "github:FrozenCascade/gruvbox-plus-personal";
       flake = false;
     };
-        cobalt = {
+    cobalt = {
       url = "git+https://git.gianmarco.gg/gianmarco/cobalt";
       flake = false;
     };
@@ -41,16 +41,43 @@
     };
   };
 
-  outputs = { nixpkgs, home-manager, stylix, ... }@inputs: {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      specialArgs = { inherit inputs; };
+  outputs =
+    {
+      nixpkgs,
+      home-manager,
+      stylix,
+      ...
+    }@inputs:
+    {
+      # `nix fmt` formats every .nix file
+      formatter.x86_64-linux =
+        let
+          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+        in
+        pkgs.writeShellApplication {
+          name = "nixfmt-repo";
+          runtimeInputs = [
+            pkgs.nixfmt
+            pkgs.findutils
+          ];
+          text = ''
+            if [ $# -eq 0 ] || [ "$1" = "." ]; then
+              find . -name '*.nix' -not -path './.git/*' -print0 | xargs -0 nixfmt
+            else
+              nixfmt "$@"
+            fi
+          '';
+        };
 
-      modules = [
-        ./hosts/elitebook
-        home-manager.nixosModules.home-manager
-        stylix.nixosModules.stylix
-      ];
+      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit inputs; };
+
+        modules = [
+          ./hosts/elitebook
+          home-manager.nixosModules.home-manager
+          stylix.nixosModules.stylix
+        ];
+      };
     };
-  };
 }

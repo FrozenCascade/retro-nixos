@@ -2,6 +2,8 @@ import QtQuick
 import qs
 import qs.components.shared
 import qs.components.bar.quick
+import qs.data
+import qs.system
 import "../../../lib/calendar.js" as Cal
 
 // The calendar window: the calendar, a planner tab and a "MISC" tab.

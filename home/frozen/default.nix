@@ -28,6 +28,8 @@
     libnotify
     python3
     unzip
+    android-tools # adb
+    universal-android-debloater
   ];
 
   programs.home-manager.enable = true;
@@ -35,7 +37,7 @@
   programs.gh = {
     enable = true;
     gitCredentialHelper.enable = true;
-    settings.git_protocol = "https";      # what `gh auth login` tried to write
+    settings.git_protocol = "https"; # what `gh auth login` tried to write
   };
 
   # Commit name and email live in ~/.config/git/identity, which is not part of this repo.

@@ -1,8 +1,11 @@
 import QtQuick
 import qs
+import qs.data
+import qs.system
 
 // The clock in the top bar, "dd hh:mm:ss", drawn like the window title box. Click: the calendar.
 // Middle click: switch between 24-hour and 12-hour time (remembered).
+// Scroll: step through the zones listed in the planner tab (up = previous, down = next).
 Rectangle {
   id: button
 
@@ -51,6 +54,16 @@ Rectangle {
     onEntered: hot = true
     onExited: hot = false
     onPositionChanged: hot = true
+
+    // a mouse notch is 120; a touchpad sends many small steps, so they add up to one notch first
+    property real wheelAcc: 0
+    onWheel: wheel => {
+      wheelAcc += wheel.angleDelta.y;
+      if (Math.abs(wheelAcc) < 120)
+        return;
+      Clock.cycle(wheelAcc > 0 ? -1 : 1);      // up = previous zone, down = next
+      wheelAcc = 0;
+    }
 
     onClicked: mouse => {
       hot = false;

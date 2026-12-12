@@ -1,5 +1,6 @@
 import QtQuick
 import qs
+import qs.data
 
 // The place picker: search for a place, or pick one you saved.
 Item {

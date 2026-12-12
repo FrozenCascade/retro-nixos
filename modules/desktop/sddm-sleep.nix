@@ -4,10 +4,15 @@
 # so this watches from the system side. Once someone is logged in it does nothing, and idle.nix takes over.
 # It counts time at the login screen, not keyboard activity, so a very slow login after the limit still sleeps.
 let
-  minutes = 5;                                        # change this to taste
+  minutes = 5; # change this to taste
 
   watch = pkgs.writeShellScript "sddm-sleep" ''
-    PATH=${lib.makeBinPath [ pkgs.systemd pkgs.coreutils ]}
+    PATH=${
+      lib.makeBinPath [
+        pkgs.systemd
+        pkgs.coreutils
+      ]
+    }
     waited=0
     while true; do
       sleep 30

@@ -1,5 +1,6 @@
 import QtQuick
 import qs
+import qs.data
 
 // The "Details" tab: current conditions, sun and moon, air quality, pollen, alerts.
 Flickable {

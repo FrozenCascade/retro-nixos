@@ -8,7 +8,10 @@
   # theclicker, a terminal autoclicker (run `theclicker`). It reads your mouse and clicks through /dev/uinput,
   # so your user needs the input and uinput groups (log out and in once after the rebuild).
   hardware.uinput.enable = true;
-  users.users.frozen.extraGroups = [ "input" "uinput" ];
+  users.users.frozen.extraGroups = [
+    "input"
+    "uinput"
+  ];
   environment.systemPackages = [ pkgs.theclicker ];
 
   # Intel Iris Xe: the VA-API driver gpu-screen-recorder uses for hardware video encoding

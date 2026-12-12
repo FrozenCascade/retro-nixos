@@ -29,7 +29,8 @@ Window {
   readonly property var providers: [
     { id: "duck", name: "DUCK AI", home: "https://duck.ai/" },
     { id: "pplx", name: "PERPLEXITY", home: "https://www.perplexity.ai/" },
-    { id: "claude", name: "CLAUDE", home: "https://claude.ai/new" }
+    { id: "claude", name: "CLAUDE", home: "https://claude.ai/new" },
+    { id: "gemini", name: "GEMINI", home: "https://gemini.google.com/app" }
   ]
 
   property bool hadFocus: false
@@ -91,6 +92,12 @@ Window {
     prefs.zoom = Math.max(0.5, Math.min(2.5, Math.round((prefs.zoom + d) * 10) / 10));
   }
 
+  // shut the whole AI program down (and its browser) to give the memory back; the next click on the bar button starts a fresh one
+  function quit() {
+    bridge.report(false);
+    Qt.quit();
+  }
+
   function show() {
     visible = true;
     raise();
@@ -138,6 +145,7 @@ Window {
   Shortcut { sequence: "Ctrl+1"; onActivated: win.pick(0) }
   Shortcut { sequence: "Ctrl+2"; onActivated: win.pick(1) }
   Shortcut { sequence: "Ctrl+3"; onActivated: win.pick(2) }
+  Shortcut { sequence: "Ctrl+4"; onActivated: win.pick(3) }
   Shortcut { sequence: "Ctrl+="; onActivated: win.zoomBy(0.1) }
   Shortcut { sequence: "Ctrl+-"; onActivated: win.zoomBy(-0.1) }
   Shortcut { sequence: "Ctrl+0"; onActivated: prefs.zoom = 1.0 }
@@ -199,7 +207,7 @@ Window {
       }
     }
 
-    // four tabs of equal width: the three providers, and one that opens the page in your normal browser
+    // four tabs of equal width, one per provider
     // (middle click on that one ends the AI program)
     Row {
       id: providerRow
@@ -221,10 +229,9 @@ Window {
         }
       }
 
-      RetroTab { c: win.c; width: (providerRow.width - 24) / 4; label: "\u2197"; onClicked: bridge.openExternal(web.url.toString()); onMiddleClicked: win.endProgram() }
     }
 
-    // browser buttons, the address box, and zoom on the right
+    // browser buttons, the address box, and zoom and open-in-your-browser (\u2197) on the right
     Item {
       id: navRow
       x: 14
@@ -248,6 +255,7 @@ Window {
         MiniButton { c: win.c; height: 26; text: "-"; onClicked: win.zoomBy(-0.1) }
         MiniButton { c: win.c; height: 26; width: 54; text: Math.round(prefs.zoom * 100) + "%"; onClicked: prefs.zoom = 1.0 }
         MiniButton { c: win.c; height: 26; text: "+"; onClicked: win.zoomBy(0.1) }
+        MiniButton { c: win.c; height: 26; text: "\u2197"; onClicked: bridge.openExternal(web.url.toString()); onMiddleClicked: win.quit() }
       }
 
       Rectangle {

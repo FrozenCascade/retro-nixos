@@ -1,6 +1,7 @@
 import QtQuick
 import qs
 import qs.components.shared
+import qs.data
 import "../../../lib/nav.js" as Nav
 
 // The weather window: header, three tabs (details, forecast, radar) and a place picker.

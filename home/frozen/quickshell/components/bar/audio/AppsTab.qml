@@ -1,6 +1,7 @@
 import QtQuick
 import qs
 import qs.components.bar.calendar
+import qs.system
 
 // Applications that are playing or recording, filtered by the search box.
 Flickable {

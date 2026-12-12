@@ -1,6 +1,8 @@
 import QtQuick
 import qs
 import qs.components.shared
+import qs.data
+import qs.system
 import "../../../lib/calendar.js" as Cal
 
 // The calendar tab: month grid on top (a continuous week scroller), the selected day's list below.

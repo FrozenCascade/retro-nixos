@@ -11,9 +11,10 @@ in
     enable = true;
     settings = layout // {
       logo =
-        if builtins.pathExists logoFile
-        then layout.logo // { source = "${logoFile}"; }
-        else { type = "builtin"; };
+        if builtins.pathExists logoFile then
+          layout.logo // { source = "${logoFile}"; }
+        else
+          { type = "builtin"; };
     };
   };
 }

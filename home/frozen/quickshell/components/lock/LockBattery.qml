@@ -1,5 +1,6 @@
 import QtQuick
 import qs
+import qs.system
 
 // Battery in the corner of the lock window's title bar: a small drawn cell, the percentage and the time left.
 // The numbers come from SystemStats (UPower). Nothing is shown on a machine without a battery.

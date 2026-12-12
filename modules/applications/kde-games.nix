@@ -5,28 +5,30 @@
 # package names in `kdePackages`, see https://search.nixos.org/packages).
 let
   games = [
-    "kmines"       # minesweeper
-    "kpat"         # patience (solitaire)
+    "kmines" # minesweeper
+    "kpat" # patience (solitaire)
     "ksudoku"
     "kmahjongg"
-    "kshisen"      # mahjong tile matching
-    "kblocks"      # falling blocks
+    "kshisen" # mahjong tile matching
+    "kblocks" # falling blocks
     "klines"
     "kdiamond"
     "kreversi"
-    "kigo"         # go
+    "kigo" # go
     "kbreakout"
-    "granatier"    # bomberman
+    "granatier" # bomberman
     "bomber"
     "ksnakeduel"
     "knetwalk"
     "kapman"
-    "picmi"        # nonograms
-    "palapeli"     # jigsaw puzzles
+    "picmi" # nonograms
+    "palapeli" # jigsaw puzzles
     "kfourinline"
     "killbots"
   ];
 in
 {
-  environment.systemPackages = builtins.filter (p: p != null) (map (name: pkgs.kdePackages.${name} or null) games);
+  environment.systemPackages = builtins.filter (p: p != null) (
+    map (name: pkgs.kdePackages.${name} or null) games
+  );
 }

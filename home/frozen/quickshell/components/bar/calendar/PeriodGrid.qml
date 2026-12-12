@@ -1,5 +1,6 @@
 import QtQuick
 import qs
+import qs.data
 import "../../../lib/calendar.js" as Cal
 
 // The year view (twelve months) and the decade view (twelve years). Wheel or drag up and down

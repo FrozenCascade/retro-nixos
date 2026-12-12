@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 # Dolphin outside Plasma: which terminal "Open Terminal" uses, and the activity service it can talk to.
 {
@@ -56,7 +61,10 @@
       # udiskie skips partitions on internal disks (it is made for USB drives). Each internal encrypted
       # partition to unlock from here is listed by UUID: the one on the "crypto" line of `lsblk -f`.
       device_config = [
-        { id_uuid = "b5007ac0-6762-4651-a4ff-764f661b305a"; ignore = false; }   # Fedora
+        {
+          id_uuid = "b5007ac0-6762-4651-a4ff-764f661b305a";
+          ignore = false;
+        } # Fedora
       ];
     };
   };
@@ -67,7 +75,10 @@
     comment = "Unlock and mount encrypted and unmounted drives";
     exec = "${pkgs.udiskie}/bin/udiskie-mount -a";
     icon = "drive-harddisk";
-    categories = [ "System" "Utility" ];
+    categories = [
+      "System"
+      "Utility"
+    ];
   };
 
   # ---- activities ----
@@ -86,5 +97,8 @@
     Install.WantedBy = [ "graphical-session.target" ];
   };
 
-  home.packages = [ pkgs.kdePackages.kactivitymanagerd pkgs.udiskie ];
+  home.packages = [
+    pkgs.kdePackages.kactivitymanagerd
+    pkgs.udiskie
+  ];
 }

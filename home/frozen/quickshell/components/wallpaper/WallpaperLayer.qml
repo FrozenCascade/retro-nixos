@@ -2,6 +2,7 @@ import Quickshell
 import Quickshell.Wayland
 import QtQuick
 import qs
+import qs.desktop
 
 // The wallpaper: one window per monitor on the background layer, behind every other window.
 // It shows the monitor's picture, the mode picked for it (blank, desktop, music, matrix, snake) and the

@@ -2,6 +2,8 @@ import QtQuick
 import qs
 import qs.components.shared
 import qs.components.bar.tools
+import qs.data
+import qs.system
 import "../calendar"
 
 // The USER tab: you (picture, fingerprint), the switches, your status apps, and the full notification history.

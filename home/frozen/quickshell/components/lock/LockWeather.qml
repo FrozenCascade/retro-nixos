@@ -1,5 +1,6 @@
 import QtQuick
 import qs
+import qs.data
 
 // Left side of the lock window: the weather now, from the same data as the bar's weather button.
 Rectangle {

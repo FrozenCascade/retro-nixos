@@ -1,5 +1,6 @@
 import QtQuick
 import qs
+import qs.desktop
 
 // A grid of the pictures found in WallpaperState.pictureDirs (~/Pictures). Click one to pick it.
 Rectangle {

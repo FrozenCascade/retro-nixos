@@ -2,6 +2,7 @@ import Quickshell
 import QtQuick
 import qs
 import qs.components.shared
+import qs.data
 
 // A small note under the weather button, shown instead of the weather window while the weather is
 // hidden (middle click on the button hides it and shows it again).

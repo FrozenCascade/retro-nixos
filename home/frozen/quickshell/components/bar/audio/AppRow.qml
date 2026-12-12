@@ -2,6 +2,7 @@ import QtQuick
 import qs
 import qs.components.shared
 import qs.components.bar.tools
+import qs.system
 
 // One application's volume: its icon, name, slider, MAX and mute. After it stops it stays for a few
 // seconds (dimmed) before it disappears, so the list does not jump under your mouse.

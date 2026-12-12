@@ -6,9 +6,9 @@
 
   # the tools it calls for each filesystem type
   environment.systemPackages = with pkgs; [
-    dosfstools      # FAT32 (boot partitions)
-    ntfs3g          # NTFS (Windows)
-    e2fsprogs       # ext4
+    dosfstools # FAT32 (boot partitions)
+    ntfs3g # NTFS (Windows)
+    e2fsprogs # ext4
     exfatprogs
     btrfs-progs
   ];

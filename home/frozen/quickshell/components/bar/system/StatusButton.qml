@@ -2,6 +2,7 @@ import Quickshell
 import QtQuick
 import qs
 import qs.components.shared
+import qs.system
 
 // The system button in the top bar: temperature | cpu | memory | battery.
 //   click          opens the system popup (the bar reacts to `clicked`)

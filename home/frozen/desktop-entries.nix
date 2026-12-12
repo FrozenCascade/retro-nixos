@@ -12,7 +12,10 @@
     comment = "Open a command line";
     exec = "kitty";
     icon = "utilities-terminal";
-    categories = [ "System" "TerminalEmulator" ];
-    settings.StartupWMClass = "kitty";   # keeps the bar and overview matching windows to this entry
+    categories = [
+      "System"
+      "TerminalEmulator"
+    ];
+    settings.StartupWMClass = "kitty"; # keeps the bar and overview matching windows to this entry
   };
 }

@@ -1,6 +1,7 @@
 import QtQuick
 import qs
 import qs.components.shared
+import qs.data
 
 // "Deleted ... Undo" at the bottom of the quick window, with a time bar that runs down.
 Rectangle {

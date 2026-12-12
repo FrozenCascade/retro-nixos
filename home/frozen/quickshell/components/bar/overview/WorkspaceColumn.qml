@@ -2,6 +2,7 @@ import Quickshell
 import QtQuick
 import qs
 import qs.components.shared
+import qs.desktop
 
 // One workspace in the overview: its name, the windows on it, and below them the minimized ones.
 // Windows are dragged between the two areas and between workspaces; the overview does the dropping.

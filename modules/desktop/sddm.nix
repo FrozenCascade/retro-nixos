@@ -1,14 +1,19 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 # The login screen: the shell's lock screen as an SDDM theme (see sddm/theme). It lists the users
 # (switch user) and the installed sessions (choose the desktop), and shows the battery in its title bar.
 # Colours come from Stylix, so a new base16 scheme changes this screen too.
 let
   hm = config.home-manager.users.${owner};
-  c = (hm.lib.stylix or { }).colors or config.lib.stylix.colors;      # the shell's colours, not the system-wide default
-  owner = "frozen";                                  # the user who picks the login picture
-  mono = "BlexMono Nerd Font";                       # keep equal to Theme.fontMono in quickshell.nix
-  image = config.stylix.image or null;               # the desktop wallpaper, used as the backdrop
+  c = (hm.lib.stylix or { }).colors or config.lib.stylix.colors; # the shell's colours, not the system-wide default
+  owner = "frozen"; # the user who picks the login picture
+  mono = "BlexMono Nerd Font"; # keep equal to Theme.fontMono in quickshell.nix
+  image = config.stylix.image or null; # the desktop wallpaper, used as the backdrop
 
   # the theme folder plus the two generated pieces: the colours and the wallpaper
   palette = pkgs.writeText "Palette.qml" ''
@@ -87,7 +92,7 @@ in
 {
   services.displayManager.sddm = {
     theme = "retro";
-    extraPackages = [ pkgs.kdePackages.qtdeclarative ];     # QtQuick.Effects for the blur
+    extraPackages = [ pkgs.kdePackages.qtdeclarative ]; # QtQuick.Effects for the blur
   };
 
   environment.systemPackages = [ theme ];
@@ -95,8 +100,8 @@ in
   # the battery file the greeter reads, refreshed every 30 seconds
   systemd.tmpfiles.rules = [
     "d /run/sddm-battery 0755 root root -"
-    "R /var/lib/sddm/.cache - - - - -"                           # stale compiled theme
-    "d /var/lib/sddm-retro 0775 ${owner} users -"                # the login picture, written by the shell
+    "R /var/lib/sddm/.cache - - - - -" # stale compiled theme
+    "d /var/lib/sddm-retro 0775 ${owner} users -" # the login picture, written by the shell
   ];
 
   systemd.services.sddm-battery = {

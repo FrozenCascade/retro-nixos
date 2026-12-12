@@ -1,8 +1,17 @@
-{ pkgs, inputs, lib, ... }:
+{
+  pkgs,
+  inputs,
+  lib,
+  ...
+}:
 
 {
   # Weather Icons font for the weather button
-  fonts.packages = [ pkgs.weather-icons pkgs.noto-fonts-cjk-sans pkgs.nerd-fonts.blex-mono ];
+  fonts.packages = [
+    pkgs.weather-icons
+    pkgs.noto-fonts-cjk-sans
+    pkgs.nerd-fonts.blex-mono
+  ];
 
   environment.systemPackages = [
     (pkgs.runCommand "cobalt-sound-theme" { } ''
@@ -16,8 +25,7 @@
     enable = true;
     polarity = "dark";
 
-    base16Scheme =
-      "${pkgs.base16-schemes}/share/themes/gruvbox-dark-medium.yaml";
+    base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-dark-medium.yaml";
 
     targets.qt = {
       enable = true;

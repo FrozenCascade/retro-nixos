@@ -1,5 +1,7 @@
 import QtQuick
 import qs
+import qs.desktop
+import qs.system
 
 // RAIN: falling streaks over the wallpaper picture and under whatever mode is on (WallpaperLayer.qml).
 // It is switched per monitor on the Display window's WALLPAPER tab; colour, speed, density, slant and frame

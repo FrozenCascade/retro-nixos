@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Effects
 import qs
+import qs.desktop
 
 // The picture behind the lock window. It is the picture chosen for the lock screen in the Display
 // window (WALLPAPER tab), or else this monitor's own wallpaper, or else the theme's. Blurred and dimmed

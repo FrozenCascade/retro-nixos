@@ -2,6 +2,7 @@ import Quickshell
 import Quickshell.Wayland
 import QtQuick
 import qs
+import qs.desktop
 
 // A split-second label in the middle of the screen whenever the workspace changes: 一 / Yī - 1
 // No frame, no input: the window is always there but click-through and invisible, and the text

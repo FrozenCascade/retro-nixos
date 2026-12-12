@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell.Io
 import qs
+import qs.system
 
 // The volume indicator. It appears when the output volume or mute changes (from the bar, the Audio window
 // or a key). The bar ends at 100%, or at 150% while the volume is above 100%. The drawing is in OsdPopup.

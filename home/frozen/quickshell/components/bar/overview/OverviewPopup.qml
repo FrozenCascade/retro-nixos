@@ -3,6 +3,7 @@ import Quickshell.Hyprland
 import QtQuick
 import qs
 import qs.components.shared
+import qs.desktop
 
 // The workspace overview: every workspace side by side (the laptop one last), the windows on each,
 // and the minimized ones below them. Search on the left. Opened by clicking the window title in the bar.

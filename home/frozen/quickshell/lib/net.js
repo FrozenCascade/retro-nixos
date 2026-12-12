@@ -53,18 +53,22 @@ function parseConnections(text) {
   return out;
 }
 
-// kdeconnect-cli -l: "- Name: id (paired and reachable)"
+// kdeconnect-cli -l prints one of these, depending on the KDE Connect version:
+//   "- Name: id (paired and reachable)"
+//   "- Name: id on 192.168.0.222 via LAN (paired and reachable)"
 function parseKdeList(text) {
   var out = [];
   text.split("\n").forEach(function (line) {
-    var m = /^- (.+): ([0-9a-fA-F_]+) \((.*)\)$/.exec(line.trim());
+    var m = /^- (.+): ([0-9a-fA-F_]+)(?: on (\S+) via (.+?))? \((.*)\)$/.exec(line.trim());
     if (!m)
       return;
     out.push({
       name: m[1],
       id: m[2],
-      paired: /\bpaired\b/.test(m[3]) && !/unpaired/.test(m[3]),
-      reachable: /reachable/.test(m[3]) && !/unreachable/.test(m[3])
+      address: m[3] || "",
+      link: m[4] || "",
+      paired: /\bpaired\b/.test(m[5]) && !/unpaired/.test(m[5]),
+      reachable: /reachable/.test(m[5]) && !/unreachable/.test(m[5])
     });
   });
   return out;

@@ -1,6 +1,7 @@
 import QtQuick
 import qs
 import qs.components.shared
+import qs.system
 
 // You: your icon, name, uptime, and the button that opens the icon chooser.
 Rectangle {

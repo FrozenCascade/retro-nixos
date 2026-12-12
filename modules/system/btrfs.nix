@@ -1,9 +1,17 @@
 { pkgs, ... }:
 {
-  environment.systemPackages = [ pkgs.btrfs-progs pkgs.compsize pkgs.btrfs-assistant ];
+  environment.systemPackages = [
+    pkgs.btrfs-progs
+    pkgs.compsize
+    pkgs.btrfs-assistant
+  ];
 
   # monthly checksum verification of the whole filesystem
-  services.btrfs.autoScrub = { enable = true; interval = "monthly"; fileSystems = [ "/" ]; };
+  services.btrfs.autoScrub = {
+    enable = true;
+    interval = "monthly";
+    fileSystems = [ "/" ];
+  };
 
   # timeline snapshots of /home (the .snapshots subvolume is created at install time)
   # change the TIMELINE_LIMIT_* numbers to keep more or fewer of each kind

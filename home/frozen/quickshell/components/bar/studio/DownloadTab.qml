@@ -2,6 +2,7 @@ import QtQuick
 import qs
 import qs.components.shared
 import qs.components.bar.calendar
+import qs.studio
 
 // Downloads with yt-dlp: paste a link, pick what you want, press DOWNLOAD.
 // The options are StudioDownloader's; the same link can come from  qs ipc call studio download <link>

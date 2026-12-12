@@ -2,6 +2,7 @@ import Quickshell
 import Quickshell.Wayland
 import QtQuick
 import qs
+import qs.studio
 
 // The area selector for screenshots and recordings (state and answers: RegionPicker.qml). One window per
 // monitor, made only while a selection is going on, dimming the screen over everything.

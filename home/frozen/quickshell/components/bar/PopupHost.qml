@@ -6,6 +6,8 @@ import qs.components.bar.overview
 import qs.components.bar.quick
 import qs.components.bar.system
 import qs.components.bar.weather
+import qs.data
+import qs.desktop
 
 // Every popup the bar can open, wired to the PopupController. Which one is open, and when it closes,
 // is decided by the controller; this file only says what each popup needs.

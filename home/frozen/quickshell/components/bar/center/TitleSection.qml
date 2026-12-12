@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Effects
 import qs
+import qs.desktop
 
 // The window title in the middle of the bar, with the window's icon to the left of the text; the icon
 // and the text are centered together. The bar anchors it between the workspace buttons on its left and

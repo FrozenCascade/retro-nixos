@@ -28,7 +28,7 @@
       session  required  pam_permit.so
     '';
   };
-    # The Synaptics reader (06cb:00f0) drops off USB with autosuspend and often after sleep.
+  # The Synaptics reader (06cb:00f0) drops off USB with autosuspend and often after sleep.
   # Keep it powered, and re-enumerate it on wake. Another sensor: change the ids (see lsusb).
   services.udev.extraRules = ''
     ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="06cb", ATTR{idProduct}=="00f0", ATTR{power/control}="on"

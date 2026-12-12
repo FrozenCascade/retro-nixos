@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   settings = import ./settings-load.nix { inherit lib; };
 
@@ -6,12 +11,23 @@ let
   # instantly (Quickshell hot-reloads). Set false to copy into the Nix store instead.
   live = true;
   repoDir = "${config.home.homeDirectory}/nixos-config/home/frozen/quickshell";
-    aiDir = "${config.home.homeDirectory}/nixos-config/home/frozen/ai-browser";
+  aiDir = "${config.home.homeDirectory}/nixos-config/home/frozen/ai-browser";
   aiPython = pkgs.python3.withPackages (ps: [ ps.pyside6 ]);
   aiBrowser = pkgs.writeShellScriptBin "qs-ai-browser" ''
     export QT_QPA_PLATFORM=wayland
-    export QML_IMPORT_PATH=${lib.makeSearchPath "lib/qt-6/qml" [ pkgs.qt6.qtdeclarative pkgs.qt6.qtwebengine ]}
-    export QT_PLUGIN_PATH=${lib.makeSearchPath "lib/qt-6/plugins" [ pkgs.qt6.qtbase pkgs.qt6.qtwayland pkgs.qt6.qtwebengine ]}
+    export QML_IMPORT_PATH=${
+      lib.makeSearchPath "lib/qt-6/qml" [
+        pkgs.qt6.qtdeclarative
+        pkgs.qt6.qtwebengine
+      ]
+    }
+    export QT_PLUGIN_PATH=${
+      lib.makeSearchPath "lib/qt-6/plugins" [
+        pkgs.qt6.qtbase
+        pkgs.qt6.qtwayland
+        pkgs.qt6.qtwebengine
+      ]
+    }
     if [ "$1" = toggle ] && ${pkgs.procps}/bin/pkill -USR1 -f ai-browser/browser.py; then exit 0; fi
     exec ${aiPython}/bin/python ${aiDir}/browser.py "$@"
   '';
@@ -20,11 +36,26 @@ let
   fonts = config.stylix.fonts;
 
   baseNames = [
-    "base00" "base01" "base02" "base03" "base04" "base05" "base06" "base07"
-    "base08" "base09" "base0A" "base0B" "base0C" "base0D" "base0E" "base0F"
+    "base00"
+    "base01"
+    "base02"
+    "base03"
+    "base04"
+    "base05"
+    "base06"
+    "base07"
+    "base08"
+    "base09"
+    "base0A"
+    "base0B"
+    "base0C"
+    "base0D"
+    "base0E"
+    "base0F"
   ];
-  baseProps = lib.concatMapStringsSep "\n"
-    (n: "  readonly property color ${n}: \"#${c.${n}}\"") baseNames;
+  baseProps = lib.concatMapStringsSep "\n" (
+    n: "  readonly property color ${n}: \"#${c.${n}}\""
+  ) baseNames;
 
   # Generated from Nix; QML reads it as the singleton `Theme`
   themeQml = ''
@@ -114,7 +145,9 @@ let
       readonly property string laptopWorkspace: "${settings.laptopWorkspace}"
       readonly property int    workspaceCount:  ${toString settings.workspaceCount}
       readonly property var    keyboardLayouts: ${builtins.toJSON settings.keyboardLayouts}
-      readonly property var    appCategories: ${builtins.toJSON (lib.mapAttrs (_: a: a.categories or [ ]) (settings.apps or { }))}
+      readonly property var    appCategories: ${
+        builtins.toJSON (lib.mapAttrs (_: a: a.categories or [ ]) (settings.apps or { }))
+      }
       readonly property var    apps: ${builtins.toJSON (settings.apps or { })}
 
       // Shown on the bar buttons, overview and blip. Optional: Desktop.qml has fallbacks.
@@ -125,6 +158,17 @@ let
       readonly property real   barHeight:       ${toString settings.bar.height}
       readonly property real   barRevealHeight: ${toString settings.bar.revealHeight}
       readonly property int    osdVisibleMs:    ${toString settings.osd.visibleMs}
+
+      // Mouse (settings.nix: pointer): what the MOUSE tab starts from and goes back to
+      readonly property real   pointerSensitivity:  ${toString settings.pointer.sensitivity}
+      readonly property bool   pointerFlat:         ${if settings.pointer.accelProfile == "flat" then "true" else "false"}
+      readonly property real   pointerScrollFactor: ${toString settings.pointer.scrollFactor}
+      readonly property bool   touchpadNaturalScroll:      ${lib.boolToString settings.pointer.touchpad.naturalScroll}
+      readonly property bool   touchpadTapToClick:         ${lib.boolToString settings.pointer.touchpad.tapToClick}
+      readonly property bool   touchpadDisableWhileTyping: ${lib.boolToString settings.pointer.touchpad.disableWhileTyping}
+      readonly property bool   touchpadClickfinger:        ${lib.boolToString settings.pointer.touchpad.clickfinger}
+      readonly property bool   touchpadDragLock:           ${lib.boolToString settings.pointer.touchpad.dragLock}
+      readonly property real   touchpadScrollFactor:       ${toString settings.pointer.touchpad.scrollFactor}
 
       // The Stylix wallpaper, used by the lock screen
       readonly property string wallpaper:       "${toString config.stylix.image}"
@@ -183,25 +227,32 @@ let
       readonly property string nmcli: "${pkgs.networkmanager}/bin/nmcli"
       readonly property string busctl: "${pkgs.systemd}/bin/busctl"
       readonly property string kdeconnectCli: "${pkgs.kdePackages.kdeconnect-kde}/bin/kdeconnect-cli"
+      readonly property string kdeconnectSms: "${pkgs.kdePackages.kdeconnect-kde}/bin/kdeconnect-sms"
       readonly property string brightnessctl: "${pkgs.brightnessctl}/bin/brightnessctl"
       readonly property string ddcutil: "${pkgs.ddcutil}/bin/ddcutil"
+      readonly property string kdialog: "${pkgs.kdePackages.kdialog}/bin/kdialog"
       readonly property string distroLogo: "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake-white.svg"
       readonly property string iconTheme: "${config.stylix.icons.package}/share/icons/${config.stylix.icons.dark}"
     }
   '';
 
   # One link per top-level file/folder in the repo's quickshell/ directory
-  link = name:
-    if live
-    then config.lib.file.mkOutOfStoreSymlink "${repoDir}/${name}"
-    else ./quickshell + "/${name}";
+  link =
+    name:
+    if live then
+      config.lib.file.mkOutOfStoreSymlink "${repoDir}/${name}"
+    else
+      ./quickshell + "/${name}";
 
-  qmlLinks = lib.mapAttrs'
-    (name: _: lib.nameValuePair "quickshell/${name}" { source = link name; })
-    (builtins.readDir ./quickshell);
+  qmlLinks = lib.mapAttrs' (name: _: lib.nameValuePair "quickshell/${name}" { source = link name; }) (
+    builtins.readDir ./quickshell
+  );
 in
 {
-  home.packages = [ pkgs.libqalculate aiBrowser ];
+  home.packages = [
+    pkgs.libqalculate
+    aiBrowser
+  ];
 
   xdg.configFile = qmlLinks // {
     "quickshell/Theme.qml".text = themeQml;

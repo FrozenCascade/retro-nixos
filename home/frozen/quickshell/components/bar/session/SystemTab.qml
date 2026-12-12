@@ -2,6 +2,7 @@ import QtQuick
 import qs
 import qs.components.shared
 import qs.components.bar.tools
+import qs.system
 import "../calendar"
 
 // The SYSTEM tab: a small fastfetch about this machine, and the power buttons at the bottom.

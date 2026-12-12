@@ -1,6 +1,7 @@
 import Quickshell.Hyprland
 import QtQuick
 import qs
+import qs.desktop
 
 // Which popup is open on each side of the screen, and the rules for opening and closing them.
 //

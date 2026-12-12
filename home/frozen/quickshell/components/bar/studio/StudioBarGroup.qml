@@ -1,5 +1,6 @@
 import QtQuick
 import qs
+import qs.studio
 
 // What Studio puts in the bar: the song key and the play/pause key. ToolSection places it and adds the separator.
 // `nameWidth` is the width of the song key; the bar computes it (see BarRight) so the title in the middle

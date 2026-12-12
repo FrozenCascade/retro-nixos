@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import qs
 import qs.components.shared
+import qs.data
 
 // QUICK NOTES: the list on the left, the editor on the right (always showing the selected note).
 //

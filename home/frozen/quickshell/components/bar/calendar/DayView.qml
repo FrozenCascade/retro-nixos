@@ -1,5 +1,7 @@
 import QtQuick
 import qs
+import qs.data
+import qs.system
 import "../../../lib/calendar.js" as Cal
 
 // One day by the hour: reminders as blocks that last as long as they do, events and moon/season

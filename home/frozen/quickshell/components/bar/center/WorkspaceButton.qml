@@ -1,5 +1,6 @@
 import QtQuick
 import qs
+import qs.desktop
 
 // One workspace button. No borders, the state is told by color alone:
 //   the workspace you are on    light character on a gray chip

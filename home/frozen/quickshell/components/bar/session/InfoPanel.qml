@@ -1,5 +1,6 @@
 import QtQuick
 import qs
+import qs.system
 
 // "About this system": the distro logo and a short list of facts, like a small fastfetch.
 Rectangle {

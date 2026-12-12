@@ -3,7 +3,7 @@
 # Which program opens what. The file manager is set in settings.nix (defaultApps.fileManager).
 let
   settings = import ./settings-load.nix { inherit lib; };
-  files = settings.defaultApps.fileManager;     # set in settings.nix (defaultApps)
+  files = settings.defaultApps.fileManager; # set in settings.nix (defaultApps)
 in
 {
   xdg.mimeApps = {

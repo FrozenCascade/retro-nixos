@@ -6,4 +6,6 @@
     HandlePowerKey = "ignore";
     HandlePowerKeyLongPress = "poweroff";
   };
+
+  services.power-profiles-daemon.enable = true;
 }

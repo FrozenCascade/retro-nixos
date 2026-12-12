@@ -5,6 +5,7 @@ import Quickshell.Wayland
 import QtQuick
 import qs
 import qs.components.shared
+import qs.desktop
 import "../../lib/appicons.js" as AppIcons
 import "../../lib/dockgroups.js" as Groups
 

@@ -5,8 +5,8 @@
 {
   home.packages = [
     (pkgs.vivaldi.override {
-      enableWidevine = true;                             # protected streaming
-      commandLineArgs = "--ozone-platform-hint=auto";    # a native Wayland window, not XWayland
+      enableWidevine = true; # protected streaming
+      commandLineArgs = "--ozone-platform-hint=auto"; # a native Wayland window, not XWayland
     })
   ];
 }

@@ -3,6 +3,7 @@ import QtQuick
 import qs
 import qs.components.shared
 import qs.components.bar.calendar
+import qs.studio
 
 // Screen recording (gpu-screen-recorder). A recording is kept until you SAVE it.
 // Also: middle click on the bar's song key, Super+F10, or  qs ipc call studio record toggle.

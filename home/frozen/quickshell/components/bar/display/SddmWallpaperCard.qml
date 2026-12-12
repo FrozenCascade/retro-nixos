@@ -3,6 +3,7 @@ import qs
 import qs.components.shared
 import qs.components.bar.tools
 import qs.components.bar.calendar
+import qs.desktop
 
 // LOG IN MENU - SDDM: the picture behind the login screen. Folded until asked for, like the shared card above.
 // The login theme cannot read your home folder, so WallpaperState.setLoginImage copies the picture to

@@ -5,6 +5,7 @@ import Quickshell.Services.SystemTray
 import qs
 import qs.components.shared
 import qs.components.bar.calendar
+import qs.system
 
 // Status apps (the tray). Click one to open it, right-click for its menu. MANAGE lists them all with
 // open / menu / hide / quit buttons; hidden ones stay out of the normal view until you show them again.

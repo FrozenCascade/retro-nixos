@@ -3,6 +3,7 @@ import QtQuick
 import qs
 import qs.components.shared
 import qs.components.bar.calendar
+import qs.system
 
 // The VPN tab: the active connection and the saved VPN connections of NetworkManager.
 //

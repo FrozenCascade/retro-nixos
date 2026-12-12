@@ -1,5 +1,6 @@
 import QtQuick
 import qs
+import qs.data
 import "../../../lib/calendar.js" as Cal
 
 // One day in the week list. Months alternate between shaded and plain so you can see where one ends.

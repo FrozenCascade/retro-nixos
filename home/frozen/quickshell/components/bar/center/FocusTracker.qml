@@ -1,6 +1,7 @@
 import Quickshell.Hyprland
 import QtQuick
 import qs
+import qs.desktop
 
 // Decides which window the top bar shows, and ignores Quickshell's own windows:
 // while one of them has the keyboard, the last real window stays.

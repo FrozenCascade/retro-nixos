@@ -1,6 +1,7 @@
 import QtQuick
 import qs
 import qs.components.bar.calendar
+import qs.system
 
 // The OUTPUT tab (playback devices) or the INPUT tab (recording devices), filtered by the search box.
 Flickable {

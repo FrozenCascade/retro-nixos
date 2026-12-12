@@ -3,6 +3,7 @@ import QtQuick
 import qs
 import qs.components.shared
 import qs.components.bar.calendar
+import qs.desktop
 
 // The WALLPAPER tab: one card per monitor (mode, picture, mode options, decor).
 // The wallpaper itself is drawn by components/wallpaper/WallpaperLayer.qml.

@@ -2,6 +2,7 @@ import Quickshell
 import Quickshell.Wayland
 import QtQuick
 import qs
+import qs.system
 
 // Software dimming for monitors that cannot be dimmed any other way (no DDC/CI, for example behind an
 // HDMI splitter): a see-through black layer over the whole screen, above every window. It ignores the
