@@ -13,7 +13,7 @@
 # Programs that are already open keep their old connection, so restart them. To check it works:
 #   curl -s https://ifconfig.me ; vpn-bypass curl -s https://ifconfig.me     (two different addresses with the VPN on)
 let
-  flatpakIds = [ "dev.vencord.Vesktop" ]; # Flatpak apps that skip the VPN, by Flathub ID (`flatpak list`)
+  flatpakIds = [ "dev.vencord.Vesktop" "org.vinegarhq.Sober" ]; # Flatpak apps that skip the VPN, by Flathub ID (`flatpak list`)
   pollSeconds = "0.5"; # how soon a newly started app is noticed
   mark = "0x4e47"; # any number the VPN does not use
   ip = "${pkgs.iproute2}/bin/ip";
