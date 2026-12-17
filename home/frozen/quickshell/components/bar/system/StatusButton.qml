@@ -4,7 +4,7 @@ import qs
 import qs.components.shared
 import qs.system
 
-// The system button in the top bar: temperature | cpu | memory | battery.
+// The system button in the top bar: temperature | cpu | gpu (memory where there is no gpu to read) | battery.
 //   click          opens the system popup (the bar reacts to `clicked`)
 //   middle click   a terminal with htop
 //   scroll         the power profile: up = toward performance, down = toward energy saving
@@ -78,8 +78,9 @@ Item {
       anchors.verticalCenter: parent.verticalCenter
     }
     Stat {
-      glyph: SystemStats.memGlyph
-      value: SystemStats.memText
+      // the graphics card where one can be read, otherwise memory (the popup shows memory in both cases)
+      glyph: SystemStats.hasGpu ? SystemStats.gpuGlyph : SystemStats.memGlyph
+      value: SystemStats.hasGpu ? SystemStats.gpuText : SystemStats.memText
     }
 
     Sep {

@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  host,
   ...
 }:
 
@@ -11,7 +12,7 @@
 # the app made it. The bar, dock and overview read the same table (Desktop.override in the shell).
 # It runs at every login, so apps that finish installing later get their entry too.
 let
-  apps = (import ./settings-load.nix { inherit lib; }).apps;
+  apps = (import ./settings-load.nix { inherit lib host; }).apps;
 
   # only apps that change something in the entry
   changed = lib.filterAttrs (

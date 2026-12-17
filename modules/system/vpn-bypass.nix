@@ -58,7 +58,11 @@ in
   # changed group, so they are found by that scope instead. This service looks (every `pollSeconds`) for running
   # scopes of the apps in `flatpakIds` and keeps a small nftables table with one rule per scope that gives its
   # traffic the same mark as above. Routing and NAT are already set up for that mark, so nothing else is needed.
-  # Cost: a glob and a sleep twice a second, and the table is only rewritten when an app starts or quits.
+  # The scope is directly in app.slice, or one slice deeper (app-graphical.slice) when the app was started
+  # through the desktop session, so both places are searched and the rule's level is counted from the path.
+  # IPv6 is refused for these apps (table ip6): the bypass only exists for IPv4, and an IPv6 connection would
+  # go through the VPN. Refused connections fall back to IPv4 at once.
+  # Cost: a glob and a sleep twice a second, and the tables are only rewritten when an app starts or quits.
   systemd.services.vpn-bypass-flatpak = {
     description = "Send the listed Flatpak apps around the VPN";
     wantedBy = [ "multi-user.target" ];
@@ -69,18 +73,26 @@ in
     ];
     serviceConfig = {
       Restart = "on-failure";
-      ExecStopPost = "-${pkgs.nftables}/bin/nft delete table ip vpnbypass";
+      ExecStopPost = [
+        "-${pkgs.nftables}/bin/nft delete table ip vpnbypass"
+        "-${pkgs.nftables}/bin/nft delete table ip6 vpnbypass"
+      ];
     };
     script = ''
       cgroups=/sys/fs/cgroup
+      slice=$cgroups/user.slice/user-*.slice/user@*.service/app.slice
       last=none
       while true; do
         rules=""
+        rules6=""
         for id in ${builtins.concatStringsSep " " flatpakIds}; do
-          # level 5 = user.slice / user-N.slice / user@N.service / app.slice / the scope
-          for dir in $cgroups/user.slice/user-*.slice/user@*.service/app.slice/app-flatpak-$id-*.scope; do
+          for dir in $slice/app-flatpak-$id-*.scope $slice/*/app-flatpak-$id-*.scope; do
             [ -d "$dir" ] || continue
-            rules="''${rules}$(printf 'add rule ip vpnbypass out socket cgroupv2 level 5 "%s" meta mark set ${mark}' "''${dir#$cgroups/}")"$'\n'
+            path="''${dir#$cgroups/}"
+            slashes="''${path//[^\/]}"
+            level=$(( ''${#slashes} + 1 ))
+            rules="''${rules}$(printf 'add rule ip vpnbypass out socket cgroupv2 level %d "%s" meta mark set ${mark}' "$level" "$path")"$'\n'
+            rules6="''${rules6}$(printf 'add rule ip6 vpnbypass out socket cgroupv2 level %d "%s" reject' "$level" "$path")"$'\n'
           done
         done
         if [ "$rules" != "$last" ]; then
@@ -90,6 +102,11 @@ in
       add table ip vpnbypass
       add chain ip vpnbypass out { type route hook output priority mangle; policy accept; }
       $rules
+      add table ip6 vpnbypass
+      delete table ip6 vpnbypass
+      add table ip6 vpnbypass
+      add chain ip6 vpnbypass out { type filter hook output priority filter; policy accept; }
+      $rules6
       EOF
           then
             last="$rules"       # a scope that vanished meanwhile makes nft refuse; the next round retries

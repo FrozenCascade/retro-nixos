@@ -2,10 +2,11 @@
   config,
   lib,
   pkgs,
+  host,
   ...
 }:
 let
-  settings = import ./settings-load.nix { inherit lib; };
+  settings = import ./settings-load.nix { inherit lib host; };
   toLua = import ./lib/lua.nix { inherit lib; };
 
   c = config.lib.stylix.colors;
@@ -72,7 +73,7 @@ let
   # ---- edit here ----
   # hypr-dynamic-cursors (shake the mouse to find the cursor). Off for now: the build of 2026-07-21 fails against
   # Hyprland 0.57 (the one in NixOS 26.11). Set true to try again after a `nix flake update`.
-  dynamicCursors = false;
+  dynamicCursors = true;
   dynamicCursorsLua =
     if dynamicCursors then
       "\"${pkgs.hyprlandPlugins.hypr-dynamic-cursors}/lib/libhypr-dynamic-cursors.so\""

@@ -145,6 +145,40 @@ Singleton {
     onTriggered: root.sample()
   }
 
+  // ---- gpu ----
+  // AMD cards, read from the amdgpu files in sysfs (nothing starts a program). Where there is no such card
+  // (Intel graphics, for one) hasGpu stays false and the bar button keeps showing memory.
+  // Note for laptops with an AMD card that sleeps: reading these files every second keeps it awake.
+  readonly property string gpuGlyph: "\uDB82\uDCAE"      // Nerd Font "nf-md-expansion_card"; replace to use another
+
+  property int gpu: 0              // percent
+  property int gpuTemp: 0          // degrees C, 0 = unknown
+  property real gpuVramUsedGb: 0
+  property real gpuVramTotalGb: 0
+  property var gpuHistory: []      // percent
+
+  readonly property bool hasGpu: gpuFiles.found && gpuFiles.values.length >= 3
+  readonly property string gpuText: pad(gpu) + "%"
+
+  SysfsPoll {
+    id: gpuFiles
+    // prints, for the first card that has them: busy percent, VRAM used, VRAM total, then its temperature
+    find: 'for d in /sys/class/drm/card[0-9]*/device; do ' +
+          '[ -r "$d/gpu_busy_percent" ] && [ -r "$d/mem_info_vram_used" ] && [ -r "$d/mem_info_vram_total" ] || continue; ' +
+          'echo "$d/gpu_busy_percent"; echo "$d/mem_info_vram_used"; echo "$d/mem_info_vram_total"; ' +
+          'for t in "$d"/hwmon/hwmon*/temp1_input; do [ -r "$t" ] && echo "$t"; done; break; done'
+    interval: 1000
+    onValuesChanged: {
+      if (values.length < 3)
+        return;
+      root.gpu = root.clampPct(values[0]);
+      root.gpuVramUsedGb = values[1] / 1073741824;
+      root.gpuVramTotalGb = values[2] / 1073741824;
+      root.gpuTemp = values.length > 3 ? Math.round(values[3] / 1000) : 0;
+      root.gpuHistory = root.pushHistory(root.gpuHistory, root.gpu);
+    }
+  }
+
   // ---- temperature ----
   // The sensor files are read directly. Only when none are found does the old script run instead.
   SysfsPoll {

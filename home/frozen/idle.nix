@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  host,
   ...
 }:
 
@@ -13,7 +14,7 @@
 # `qs ipc call lock sleep` locks first and suspends once the lock is really up (LockState.lockAndSuspend),
 # so waking the laptop shows the lock screen, never the desktop.
 let
-  settings = import ./settings-load.nix { inherit lib; };
+  settings = import ./settings-load.nix { inherit lib host; };
   lockMinutes = settings.power.lockMinutes; # both are set in settings.nix (power)
   suspendMinutes = settings.power.suspendMinutes;
 

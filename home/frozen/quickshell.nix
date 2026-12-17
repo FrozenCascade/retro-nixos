@@ -2,10 +2,11 @@
   config,
   lib,
   pkgs,
+  host,
   ...
 }:
 let
-  settings = import ./settings-load.nix { inherit lib; };
+  settings = import ./settings-load.nix { inherit lib host; };
 
   # Live = ~/.config/quickshell links straight to the repo, so QML edits apply
   # instantly (Quickshell hot-reloads). Set false to copy into the Nix store instead.
@@ -153,6 +154,7 @@ let
       // Shown on the bar buttons, overview and blip. Optional: Desktop.qml has fallbacks.
       readonly property var    workspaceNames:  ${builtins.toJSON settings.workspaceNames}
       readonly property var    laptopName:      ${builtins.toJSON (settings.laptopName or null)}
+      readonly property string laptopLabel:     ${builtins.toJSON (settings.laptopLabel or "Laptop")}
 
       // Bar and popups (settings.nix: bar, osd)
       readonly property real   barHeight:       ${toString settings.bar.height}

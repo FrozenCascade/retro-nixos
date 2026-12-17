@@ -48,6 +48,21 @@
       stylix,
       ...
     }@inputs:
+    let
+      # One machine: `host` is its folder under hosts/, and modules (and the home modules) can read it
+      mkHost =
+        host:
+        nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          specialArgs = { inherit inputs host; };
+
+          modules = [
+            ./hosts/${host}
+            home-manager.nixosModules.home-manager
+            stylix.nixosModules.stylix
+          ];
+        };
+    in
     {
       # `nix fmt` formats every .nix file
       formatter.x86_64-linux =
@@ -69,15 +84,11 @@
           '';
         };
 
-      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        specialArgs = { inherit inputs; };
-
-        modules = [
-          ./hosts/elitebook
-          home-manager.nixosModules.home-manager
-          stylix.nixosModules.stylix
-        ];
+      # One entry per machine. The name before = is what `nixos-rebuild --flake .#name` takes, the value is the
+      # folder under hosts/. `nixos` stays the laptop's name so the usual command keeps working.
+      nixosConfigurations = builtins.mapAttrs (_: host: mkHost host) {
+        nixos = "elitebook";
+        desktop = "desktop";
       };
     };
 }

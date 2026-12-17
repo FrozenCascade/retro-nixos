@@ -22,12 +22,6 @@
 
   # Set your time zone.
   time.timeZone = "America/New_York";
-  home-manager = {
-    useGlobalPkgs = true;
-    useUserPackages = true;
-    backupFileExtension = "bak";
-    users.frozen = import ../../home/frozen;
-  };
 
   # System state version
   system.stateVersion = "26.05";

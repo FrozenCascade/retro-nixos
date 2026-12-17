@@ -78,9 +78,9 @@ Singleton {
     return n ? n.reading : "";
   }
 
-  // "1" ... "6", or "Laptop"
+  // "1" ... "6", or the laptop workspace's label (Settings.laptopLabel)
   function label(key) {
-    return key === Settings.laptopWorkspace ? "Laptop" : String(key);
+    return key === Settings.laptopWorkspace ? Settings.laptopLabel : String(key);
   }
 
   // the short name for a header: the reading, or the label where there is none

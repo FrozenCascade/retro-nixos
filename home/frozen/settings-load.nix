@@ -1,9 +1,12 @@
 # Merges settings.defaults.nix with your settings.nix and checks the result, so a typo stops the
 # build with a readable message instead of reaching Hyprland or Quickshell.
-# Use it anywhere settings are needed:   settings = import ./settings-load.nix { inherit lib; };
-{ lib }:
+# Use it anywhere settings are needed:   settings = import ./settings-load.nix { inherit lib host; };
+{ lib, host ? null }:
 let
-  merged = lib.recursiveUpdate (import ./settings.defaults.nix) (import ./settings.nix);
+  # a machine can override some values: home/frozen/host-settings/<host>.nix (host = the folder name under hosts/)
+  hostFile = if host == null then null else ./host-settings + "/${host}.nix";
+  overrides = if hostFile != null && builtins.pathExists hostFile then import hostFile else { };
+  merged = lib.recursiveUpdate (lib.recursiveUpdate (import ./settings.defaults.nix) (import ./settings.nix)) overrides;
 in
 assert lib.assertMsg (
   merged.workspaceCount >= 1 && merged.workspaceCount <= 10

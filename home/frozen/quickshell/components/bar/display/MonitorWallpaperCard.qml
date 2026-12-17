@@ -31,7 +31,7 @@ Rectangle {
     spacing: 8
 
     Text {
-      text: WallpaperState.roleOf(card.name).toUpperCase() + "   " + card.name + (card.name === Settings.laptopMonitor ? "   LAPTOP" : "")
+      text: WallpaperState.roleOf(card.name).toUpperCase() + "   " + card.name + (card.name === Settings.laptopMonitor ? "   " + Settings.laptopLabel.toUpperCase() : "")
       color: Theme.fg
       font.family: Theme.fontMono
       font.bold: true

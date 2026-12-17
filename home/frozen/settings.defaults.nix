@@ -14,6 +14,9 @@
   # Optional label for the laptop workspace in the shell (null = built-in name)
   laptopName = null;
 
+  # The name shown for it in words (the workspace-change label, the display card tag)
+  laptopLabel = "Shuǐ";
+
   # Names shown for the numbered workspaces, in order. glyph: the character, reading: how it is read.
   workspaceNames = [
     {

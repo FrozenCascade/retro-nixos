@@ -316,8 +316,64 @@ Item {
 
         Rule {}
 
-        // ---- section 3: memory usage over time ----
+        // ---- section 3: GPU usage over time (only where a graphics card can be read) ----
         Item {
+          visible: SystemStats.hasGpu
+          width: parent.width
+          height: 38
+
+          Dim {
+            anchors {
+              left: parent.left
+              top: parent.top
+              topMargin: 2
+            }
+            text: "GPU USAGE"
+          }
+
+          Text {
+            anchors {
+              right: parent.right
+              top: parent.top
+            }
+            text: SystemStats.gpu + "%"
+            color: Theme.fg
+            font.family: Theme.fontMono
+            font.bold: true
+            font.pointSize: Theme.fontSize + 1
+          }
+
+          Text {
+            anchors {
+              right: parent.right
+              bottom: parent.bottom
+            }
+            text: "VRAM " + SystemStats.gpuVramUsedGb.toFixed(1) + " / " + SystemStats.gpuVramTotalGb.toFixed(1) + " GB" + (SystemStats.gpuTemp > 0 ? "   " + SystemStats.gpuTemp + "°C" : "")
+            color: Theme.fgDim
+            font.family: Theme.fontMono
+            font.bold: true
+            font.pointSize: Theme.fontSize - 1
+          }
+        }
+
+        LineGraph {
+          visible: SystemStats.hasGpu
+          width: parent.width
+          values: SystemStats.gpuHistory
+          historyLength: SystemStats.historyLength
+          maxValue: 100
+          lineColor: Theme.green
+          topLabel: "100%"
+          bottomLabel: "0%"
+        }
+
+        Rule {
+          visible: SystemStats.hasGpu
+        }
+
+        // ---- section 3: memory usage over time (without a GPU to show) ----
+        Item {
+          visible: !SystemStats.hasGpu
           width: parent.width
           height: 38
 
@@ -356,6 +412,7 @@ Item {
         }
 
         LineGraph {
+          visible: !SystemStats.hasGpu
           width: parent.width
           values: SystemStats.memHistory
           historyLength: SystemStats.historyLength
@@ -365,7 +422,54 @@ Item {
           bottomLabel: "0 GB"
         }
 
-        Rule {}
+        Rule {
+          visible: !SystemStats.hasGpu
+        }
+
+        // ---- small section: memory (no graph; shown when the GPU has the graph) ----
+        Item {
+          visible: SystemStats.hasGpu
+          width: parent.width
+          height: 22
+
+          Dim {
+            anchors {
+              left: parent.left
+              verticalCenter: parent.verticalCenter
+            }
+            text: "MEMORY USAGE"
+          }
+
+          Row {
+            anchors {
+              right: parent.right
+              verticalCenter: parent.verticalCenter
+            }
+            spacing: 10
+
+            Text {
+              anchors.verticalCenter: parent.verticalCenter
+              text: SystemStats.mem + "%"
+              color: Theme.fg
+              font.family: Theme.fontMono
+              font.bold: true
+              font.pointSize: Theme.fontSize + 1
+            }
+
+            Text {
+              anchors.verticalCenter: parent.verticalCenter
+              text: SystemStats.memUsedGb.toFixed(1) + " / " + SystemStats.memTotalGb.toFixed(1) + " GB"
+              color: Theme.fgDim
+              font.family: Theme.fontMono
+              font.bold: true
+              font.pointSize: Theme.fontSize - 1
+            }
+          }
+        }
+
+        Rule {
+          visible: SystemStats.hasGpu
+        }
 
         // ---- small section: swap (no graph) ----
         Item {
